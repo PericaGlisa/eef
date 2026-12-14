@@ -31,6 +31,7 @@ export const srToEn: Record<string, string> = {
   "/vesti": "/en/news",
   "/politika-privatnosti": "/en/privacy",
   "/uslovi-koriscenja": "/en/terms",
+  "/podrska-za-baric": "/en/support-for-baric",
   "/groq-dijagnostika": "/en/groq-diagnostic",
 };
 

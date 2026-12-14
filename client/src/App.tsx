@@ -25,6 +25,7 @@ const NewsPost = lazy(() => import("@/pages/news-post"));
 const Privacy = lazy(() => import("@/pages/privacy"));
 const Terms = lazy(() => import("@/pages/terms"));
 const GroqDiagnostic = lazy(() => import("@/pages/groq-diagnostic"));
+const PodrskaZaBaric = lazy(() => import("@/pages/podrska-za-baric"));
 
 const NewAIChat = lazy(() => import("@/components/chat/App"));
 
@@ -114,6 +115,7 @@ function Router() {
         <Route path="/vesti/:slug" component={NewsPost} />
         <Route path="/politika-privatnosti" component={Privacy} />
         <Route path="/uslovi-koriscenja" component={Terms} />
+        <Route path="/podrska-za-baric" component={PodrskaZaBaric} />
         <Route path="/groq-dijagnostika" component={GroqDiagnostic} />
         {/* English routes (/en/*) */}
         <Route path="/en" component={Home} />
@@ -133,6 +135,7 @@ function Router() {
         <Route path="/en/news/:slug" component={NewsPost} />
         <Route path="/en/privacy" component={Privacy} />
         <Route path="/en/terms" component={Terms} />
+        <Route path="/en/support-for-baric" component={PodrskaZaBaric} />
         <Route path="/en/groq-diagnostic" component={GroqDiagnostic} />
         <Route component={NotFound} />
       </Switch>
@@ -165,6 +168,7 @@ function App() {
         import("@/pages/news-post"),
         import("@/pages/privacy"),
         import("@/pages/terms"),
+        import("@/pages/podrska-za-baric"),
         import("@/pages/not-found"),
         import("@/components/chat/App"),
       ]);

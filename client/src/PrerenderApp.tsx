@@ -18,6 +18,7 @@ import Blog from "@/pages/blog";
 import NewsPost from "@/pages/news-post";
 import Privacy from "@/pages/privacy";
 import Terms from "@/pages/terms";
+import PodrskaZaBaric from "@/pages/podrska-za-baric";
 import NotFound from "@/pages/not-found";
 
 type Props = {
@@ -49,6 +50,7 @@ export function PrerenderApp({ pathname }: Props) {
           <Route path="/vesti/:id" component={NewsPost} />
           <Route path="/politika-privatnosti" component={Privacy} />
           <Route path="/uslovi-koriscenja" component={Terms} />
+          <Route path="/podrska-za-baric" component={PodrskaZaBaric} />
           <Route component={NotFound} />
         </Switch>
       </Router>

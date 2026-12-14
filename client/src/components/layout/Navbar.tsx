@@ -130,24 +130,41 @@ export function Navbar() {
   return (
     <>
       {/* Top Strip */}
-      <div className="bg-gradient-to-r from-primary to-[#4a9c3f] text-white text-[11px] font-medium py-2 px-6 border-b border-white/10 flex flex-col sm:flex-row justify-between items-center z-50 relative shadow-md overflow-hidden">
+      <div className="bg-gradient-to-r from-primary to-[#4a9c3f] text-white text-[11px] font-medium py-1.5 sm:py-2 px-4 sm:px-6 border-b border-white/10 flex flex-col sm:flex-row justify-between items-center gap-1.5 sm:gap-4 z-50 relative shadow-md overflow-hidden">
         {/* Subtle pattern overlay */}
         <div className="absolute inset-0 bg-[url('/assets/noise.svg')] opacity-10 mix-blend-overlay pointer-events-none" />
         
-        <div className="flex gap-6 flex-wrap justify-center sm:justify-start relative z-10">
-          <a href="tel:+381113757287" className="group flex items-center gap-2.5 text-white/90 hover:text-white transition-all duration-300 whitespace-nowrap">
+        <div className="flex gap-4 sm:gap-6 flex-wrap justify-center sm:justify-start relative z-10">
+          <a href="tel:+381113757287" className="group flex items-center gap-2 text-white/90 hover:text-white transition-all duration-300 whitespace-nowrap">
             <div className="w-5 h-5 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-white/20 transition-colors backdrop-blur-sm">
               <Phone className="w-3 h-3" />
             </div>
             <span className="tracking-wide">+381 11 375 72 87</span>
           </a>
-          <a href="mailto:office@eef.rs" className="group flex items-center gap-2.5 text-white/90 hover:text-white transition-all duration-300 whitespace-nowrap">
+          <a href="mailto:office@eef.rs" className="group flex sm:hidden lg:flex items-center gap-2 text-white/90 hover:text-white transition-all duration-300 whitespace-nowrap">
             <div className="w-5 h-5 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-white/20 transition-colors backdrop-blur-sm">
               <Mail className="w-3 h-3" />
             </div>
             <span className="tracking-wide">office@eef.rs</span>
           </a>
         </div>
+
+        {/* High-Visibility Dignified Solidarity Quick Link */}
+        <Link
+          href={l("/podrska-za-baric")}
+          className="relative z-10 inline-flex items-center gap-2 rounded-full bg-white hover:bg-amber-50 text-[#171A54] px-3.5 py-0.5 text-[11px] font-bold transition-colors whitespace-nowrap shadow-sm"
+        >
+          <span className="w-1.5 h-1.5 rounded-full bg-[#B45309] shrink-0" aria-hidden="true" />
+          <span className="xl:hidden">
+            {isEnglish ? "Support for Barič" : "Podrška za Barič"}
+          </span>
+          <span className="hidden xl:inline">
+            {isEnglish
+              ? "Solidarity with Barič — Verified aid channels"
+              : "Solidarnost sa Baričem — Zvanični kanali za pomoć"}
+          </span>
+          <ChevronRight className="w-3 h-3 text-[#171A54] shrink-0" aria-hidden="true" />
+        </Link>
 
         <div className="hidden md:flex items-center gap-3 relative z-10">
           <LanguageSwitcher className="text-white/80" />

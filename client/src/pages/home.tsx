@@ -6,6 +6,7 @@ import { Showcase } from "@/components/home/Showcase";
 import { SocialProof } from "@/components/home/SocialProof";
 import { BentoServices } from "@/components/home/BentoServices";
 import { WebshopCTA } from "@/components/home/WebshopCTA";
+import { BaricSolidarityBanner } from "@/components/home/BaricSolidarityBanner";
 
 export default function Home() {
   return (
@@ -13,6 +14,7 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
+        <BaricSolidarityBanner />
         <SocialProof />
         <BentoServices />
         <Showcase />

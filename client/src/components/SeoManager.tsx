@@ -267,6 +267,18 @@ export function getSeoMeta(pathname: string): SeoMeta {
       ],
       image: "/og-terms.jpg",
     },
+    "/podrska-za-baric": {
+      title: "Podrška za Barič — Zvanični kanali za pomoć | Eko Elektrofrigo",
+      description:
+        "Provereni zvanični računi za novčane donacije građana i privrede, IPS QR kod Crvenog krsta Srbije, servisne informacije i besplatna 24/7 psihološka podrška povodom tragedije u Bariču.",
+      canonicalPath: "/podrska-za-baric",
+      kind: "default",
+      breadcrumbs: [
+        { name: "Početna", path: "/" },
+        { name: "Podrška za Barič", path: "/podrska-za-baric" },
+      ],
+      image: "/og-podrska-za-baric.jpg",
+    },
   };
 
   const staticMetaEn: Record<string, SeoMeta> = {
@@ -436,6 +448,18 @@ export function getSeoMeta(pathname: string): SeoMeta {
         { name: "Terms of Use", path: "/en/terms" },
       ],
       image: "/og-terms.jpg",
+    },
+    "/podrska-za-baric": {
+      title: "Support for Barič — Official Aid Channels | Eko Elektrofrigo",
+      description:
+        "Verified official channels for citizen and corporate financial donations, Red Cross of Serbia IPS QR code, service updates, and 24/7 free psychological support following the Barič tragedy.",
+      canonicalPath: "/en/support-for-baric",
+      kind: "default",
+      breadcrumbs: [
+        { name: "Home", path: "/en" },
+        { name: "Support for Barič", path: "/en/support-for-baric" },
+      ],
+      image: "/og-podrska-za-baric.jpg",
     },
   };
 

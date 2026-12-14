@@ -49,6 +49,15 @@
     </image:image>
   </url>
   <url>
+    <loc>https://eef.rs/podrska-za-baric</loc>
+    <image:image>
+      <image:loc>https://eef.rs/assets/podrska-baric-editorial.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://eef.rs/og-podrska-za-baric.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://eef.rs/usluge/inzenjering</loc>
     <image:image>
       <image:loc>https://eef.rs/assets/service-engineering.webp</image:loc>

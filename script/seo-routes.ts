@@ -28,6 +28,7 @@ const staticEntries: SeoRouteEntry[] = [
   { loc: "/vesti", changefreq: "weekly", priority: "0.8" },
   { loc: "/politika-privatnosti", changefreq: "yearly", priority: "0.4" },
   { loc: "/uslovi-koriscenja", changefreq: "yearly", priority: "0.4" },
+  { loc: "/podrska-za-baric", changefreq: "weekly", priority: "0.8" },
 ];
 
 export function getSeoRouteEntries() {
@@ -70,6 +71,7 @@ export function getSeoImageEntries(): SeoImageEntry[] {
     { loc: "/reference", images: ["/assets/projects/agrounija/gallery-1.webp"] },
     { loc: "/reference/agrounija", images: ["/assets/projects/agrounija/gallery-1.webp", "/assets/projects/agrounija/logo.png"] },
     { loc: "/vesti", images: newsItems[0]?.image ? [newsItems[0].image] : [] },
+    { loc: "/podrska-za-baric", images: ["/assets/podrska-baric-editorial.webp", "/og-podrska-za-baric.jpg"] },
   ];
 
   const serviceImages: SeoImageEntry[] = servicesContent.map((item) => ({
