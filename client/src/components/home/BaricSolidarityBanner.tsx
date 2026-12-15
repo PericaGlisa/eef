@@ -73,7 +73,11 @@ export function BaricSolidarityBanner() {
                 <button
                   type="button"
                   onClick={handleCopy}
-                  aria-label="Kopiraj broj računa Crvenog krsta Srbije 205-32824-71"
+                  aria-label={
+                    isEnglish
+                      ? "Copy Red Cross of Serbia account number 205-32824-71"
+                      : "Kopiraj broj računa Crvenog krsta Srbije 205-32824-71"
+                  }
                   aria-live="polite"
                   className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 min-h-[36px] sm:min-h-[30px] text-xs font-medium text-[#171A54] bg-white border border-slate-300 hover:bg-slate-100 transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#171A54]"
                 >
