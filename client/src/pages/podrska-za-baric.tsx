@@ -628,8 +628,8 @@ export default function PodrskaZaBaric() {
                   Poslednje ažuriranje: 15. decembar 2026.
                 </span>
               </p>
-              <p className="text-slate-500">
-                Fotografija: Rino Porrovecchio, Wikimedia Commons (CC BY-SA 2.0).
+              <p className="text-[10px] text-slate-400">
+                Foto: Rino Porrovecchio (CC BY-SA 2.0)
               </p>
             </div>
             <Link
