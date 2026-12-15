@@ -130,20 +130,20 @@ export function Navbar() {
   return (
     <>
       {/* Top Strip */}
-      <div className="bg-gradient-to-r from-primary to-[#4a9c3f] text-white text-[11px] font-medium py-1.5 sm:py-2 px-4 sm:px-6 border-b border-white/10 flex flex-col sm:flex-row justify-between items-center gap-1.5 sm:gap-4 z-50 relative shadow-md overflow-hidden">
+      <div className="bg-gradient-to-r from-primary to-[#4a9c3f] text-white text-[11px] font-medium py-1.5 sm:py-2 px-3 sm:px-6 border-b border-white/10 flex flex-col sm:flex-row justify-between items-center gap-1 sm:gap-4 z-50 relative shadow-md overflow-hidden">
         {/* Subtle pattern overlay */}
         <div className="absolute inset-0 bg-[url('/assets/noise.svg')] opacity-10 mix-blend-overlay pointer-events-none" />
         
-        <div className="flex gap-4 sm:gap-6 flex-wrap justify-center sm:justify-start relative z-10">
-          <a href="tel:+381113757287" className="group flex items-center gap-2 text-white/90 hover:text-white transition-all duration-300 whitespace-nowrap">
-            <div className="w-5 h-5 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-white/20 transition-colors backdrop-blur-sm">
-              <Phone className="w-3 h-3" />
+        <div className="flex gap-3 sm:gap-6 flex-wrap justify-center sm:justify-start relative z-10">
+          <a href="tel:+381113757287" className="group flex items-center gap-1.5 sm:gap-2 text-white/90 hover:text-white transition-all duration-300 whitespace-nowrap">
+            <div className="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-white/20 transition-colors backdrop-blur-sm">
+              <Phone className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
             </div>
             <span className="tracking-wide">+381 11 375 72 87</span>
           </a>
-          <a href="mailto:office@eef.rs" className="group flex sm:hidden lg:flex items-center gap-2 text-white/90 hover:text-white transition-all duration-300 whitespace-nowrap">
-            <div className="w-5 h-5 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-white/20 transition-colors backdrop-blur-sm">
-              <Mail className="w-3 h-3" />
+          <a href="mailto:office@eef.rs" className="group hidden min-[380px]:flex sm:hidden lg:flex items-center gap-1.5 sm:gap-2 text-white/90 hover:text-white transition-all duration-300 whitespace-nowrap">
+            <div className="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-white/20 transition-colors backdrop-blur-sm">
+              <Mail className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
             </div>
             <span className="tracking-wide">office@eef.rs</span>
           </a>
