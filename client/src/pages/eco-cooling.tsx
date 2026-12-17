@@ -3,7 +3,7 @@ import { Footer } from "@/components/layout/Footer";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Link } from "wouter";
 import { getSolutionsData } from "@/data/solutions";
-import { ArrowRight, Leaf, Zap, Award, BarChart3, CheckCircle2, ChevronRight, Wind, Snowflake, Settings } from "lucide-react";
+import { ArrowRight, Leaf, Zap, Award, BarChart3, CheckCircle2, ChevronRight, Wind, Snowflake, Settings, Phone } from "lucide-react";
 import { useRef, useMemo } from "react";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "@/lib/i18n";
@@ -95,7 +95,7 @@ export default function EcoCooling() {
               <Button size="lg" className="bg-primary hover:bg-primary/90 text-white font-bold px-8 h-14 text-lg rounded-full" asChild>
                 <Link href={l("/kontakt")}>{isEnglish ? "Schedule Consultation" : "Zakažite Konsultacije"} <ArrowRight className="ml-2 w-5 h-5" /></Link>
               </Button>
-              <Button size="lg" variant="outline" className="border-white/20 text-white hover:bg-white/10 font-bold px-8 h-14 text-lg rounded-full backdrop-blur-sm" asChild>
+              <Button size="lg" variant="outline" className="bg-transparent border-white/20 text-white hover:bg-white/10 hover:text-white hover:border-white/40 font-bold px-8 h-14 text-lg rounded-full backdrop-blur-sm transition-all" asChild>
                 <Link href={l("/reference")}>{isEnglish ? "View References" : "Pogledajte Reference"}</Link>
               </Button>
             </motion.div>
@@ -104,7 +104,7 @@ export default function EcoCooling() {
       </section>
 
       {/* Stats Section */}
-      <section className="py-12 bg-[#0e1035]">
+      <section className="py-12 bg-[#F5F7FA]">
         <div className="container mx-auto px-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {stats.map((stat, index) => (
@@ -195,7 +195,7 @@ export default function EcoCooling() {
       </section>
 
       {/* Section 2: Machinery */}
-      <section className="py-24 bg-slate-50 relative overflow-hidden">
+      <section className="py-24 bg-[#F5F7FA] relative overflow-hidden">
         <div className="container mx-auto px-6 relative z-10">
           <div className="flex items-center gap-4 mb-12 justify-end text-right">
             <div>
@@ -255,17 +255,17 @@ export default function EcoCooling() {
       </section>
 
       {/* Section 3: Infrastructure */}
-      <section className="py-24 bg-[#1a1c4b] relative overflow-hidden">
+      <section className="py-24 bg-[#0e1035] relative overflow-hidden">
         <div className="absolute inset-0 bg-[url('/assets/grid-pattern.svg')] opacity-5" />
         
         <div className="container mx-auto px-6 relative z-10">
           <div className="flex items-center gap-4 mb-16">
-            <div className="p-3 bg-blue-500/10 rounded-xl text-blue-400">
+            <div className="p-3 bg-primary/10 rounded-xl text-primary">
               <Settings className="w-8 h-8" />
             </div>
             <div>
               <h2 className="text-3xl font-bold text-white">{t("ecoCooling.infrastructure")}</h2>
-              <p className="text-blue-200/50 text-sm">{t("ecoCooling.infrastructureSubtitle")}</p>
+              <p className="text-white/50 text-sm">{t("ecoCooling.infrastructureSubtitle")}</p>
             </div>
           </div>
 
@@ -280,7 +280,7 @@ export default function EcoCooling() {
                     viewport={{ once: true }}
                     className="group bg-gradient-to-br from-white/5 to-transparent border border-white/10 p-1 rounded-3xl hover:border-primary/50 transition-colors cursor-pointer"
                   >
-                    <div className="bg-[#0e1035] rounded-[22px] p-8 h-full relative overflow-hidden">
+                    <div className="bg-[#171A54]/60 rounded-[22px] p-8 h-full relative overflow-hidden">
                       <div className="absolute top-0 right-0 w-32 h-32 bg-primary/10 blur-[50px] rounded-full pointer-events-none group-hover:bg-primary/20 transition-colors" />
                       
                       <div className="relative z-10">
@@ -296,7 +296,7 @@ export default function EcoCooling() {
 
                         <div className="grid grid-cols-2 gap-3">
                           {solution.specs.map((spec, i) => (
-                            <div key={i} className="bg-white/5 border border-white/5 rounded-lg px-3 py-2 text-xs text-blue-100/70 font-mono text-center group-hover:border-primary/30 transition-colors">
+                            <div key={i} className="bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-xs text-white/75 font-mono text-center group-hover:border-primary/30 transition-colors">
                               {spec}
                             </div>
                           ))}
@@ -328,27 +328,21 @@ export default function EcoCooling() {
                {
                  title: t("ecoCooling.whyEfficiency"),
                  desc: t("ecoCooling.whyEfficiencyDesc"),
-                 icon: Leaf,
-                 color: "text-green-500",
-                 bg: "bg-green-50"
+                 icon: Leaf
                },
                {
                  title: t("ecoCooling.whyTech"),
                  desc: t("ecoCooling.whyTechDesc"),
-                 icon: Award,
-                 color: "text-blue-500",
-                 bg: "bg-blue-50"
+                 icon: Award
                },
                {
                  title: t("ecoCooling.whySupport"),
                  desc: t("ecoCooling.whySupportDesc"),
-                 icon: Settings,
-                 color: "text-orange-500",
-                 bg: "bg-orange-50"
+                 icon: Settings
                }
              ].map((item, i) => (
-               <div key={i} className="p-8 rounded-2xl border border-slate-100 hover:shadow-xl hover:border-primary/20 transition-all duration-300 group">
-                 <div className={`w-14 h-14 rounded-2xl ${item.bg} ${item.color} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform`}>
+               <div key={i} className="p-8 rounded-2xl border border-slate-200 hover:shadow-xl hover:border-primary/40 transition-all duration-300 group">
+                 <div className="w-14 h-14 rounded-2xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white flex items-center justify-center mb-6 transition-all duration-300">
                    <item.icon className="w-7 h-7" />
                  </div>
                  <h3 className="text-xl font-bold text-[#171A54] mb-3">{item.title}</h3>
@@ -427,10 +421,10 @@ export default function EcoCooling() {
                   <ArrowRight className="w-5 h-5" />
                 </Link>
               </Button>
-              <Button size="lg" variant="outline" className="border-white/10 text-white hover:bg-white/5 hover:border-white/20 font-bold px-10 h-14 text-lg rounded-full backdrop-blur-sm transition-all w-full sm:w-auto" asChild>
+              <Button size="lg" variant="outline" className="bg-transparent border-white/20 text-white hover:bg-white/10 hover:text-white hover:border-white/40 font-bold px-10 h-14 text-lg rounded-full backdrop-blur-sm transition-all w-full sm:w-auto" asChild>
                 <a href="tel:+381113757287" className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-green-500" />
-                  +381 11 375 7287
+                  <Phone className="w-4 h-4 text-primary" />
+                  +381 11 375 72 87
                 </a>
               </Button>
             </motion.div>

@@ -105,7 +105,7 @@ export default function ServiceDetail() {
         
         <div className="container mx-auto px-6 relative z-10">
           <Link href={l("/usluge")}>
-            <Button variant="ghost" className="mb-8 text-white/70 hover:text-white hover:bg-white/10 -ml-4 group backdrop-blur-sm border border-transparent hover:border-white/10">
+            <Button variant="ghost" className="mb-8 rounded-full text-white/75 hover:text-white hover:bg-white/10 -ml-4 px-5 group backdrop-blur-sm border border-transparent hover:border-white/15">
               <ArrowLeft className="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform" /> {t("common.serviceDetail.backToServices")}
             </Button>
           </Link>
@@ -160,7 +160,7 @@ export default function ServiceDetail() {
                   {/* Image overlay badge */}
                   <div className="absolute bottom-6 right-6 z-20 bg-white/90 backdrop-blur-md px-4 py-2 rounded-xl border border-white/50 shadow-lg flex items-center gap-2">
                     <Settings className="w-4 h-4 text-primary" />
-                    <span className="text-xs font-bold text-[#0e1035] uppercase tracking-wider">{t("common.serviceDetail.proService")}</span>
+                    <span className="text-xs font-bold text-[#171A54] uppercase tracking-wider">{t("common.serviceDetail.proService")}</span>
                   </div>
                 </motion.div>
               )}
@@ -173,7 +173,7 @@ export default function ServiceDetail() {
                 transition={{ delay: 0.2 }}
                 className="bg-white rounded-3xl p-8 md:p-12 shadow-xl shadow-slate-200/50 border border-slate-100"
               >
-                <h2 className="text-3xl font-bold text-[#0e1035] mb-4">
+                <h2 className="text-3xl font-bold text-[#171A54] mb-4">
                   {t("common.serviceDetail.introTitle")}{service.title}
                 </h2>
                 <p className="text-slate-600 leading-relaxed mb-8">
@@ -182,12 +182,12 @@ export default function ServiceDetail() {
                 <div 
                   className="prose prose-lg max-w-none text-slate-600 
                     [&_p]:leading-relaxed [&_p]:mb-6 
-                    [&_h3]:text-2xl [&_h3]:font-bold [&_h3]:text-[#0e1035] [&_h3]:mt-10 [&_h3]:mb-6 [&_h3]:flex [&_h3]:items-center [&_h3]:gap-3
+                    [&_h3]:text-2xl [&_h3]:font-bold [&_h3]:text-[#171A54] [&_h3]:mt-10 [&_h3]:mb-6 [&_h3]:flex [&_h3]:items-center [&_h3]:gap-3
                     [&_h4]:text-xl [&_h4]:font-bold [&_h4]:text-primary [&_h4]:mb-3
                     [&_ul]:space-y-3 [&_ul]:my-6
                     [&_li]:flex [&_li]:items-start [&_li]:gap-3 [&_li]:pl-0
                     [&_li::before]:content-[''] [&_li::before]:hidden
-                    [&_strong]:text-[#0e1035] [&_strong]:font-semibold"
+                    [&_strong]:text-[#171A54] [&_strong]:font-semibold"
                   dangerouslySetInnerHTML={{ 
                     __html: service.fullContent
                       // Add checkmarks to list items via string replacement for visual flair
@@ -199,11 +199,11 @@ export default function ServiceDetail() {
 
               {details?.faqs?.length ? (
                 <section className="mt-12 bg-white rounded-3xl p-8 md:p-12 shadow-xl shadow-slate-200/50 border border-slate-100">
-                  <h2 className="text-3xl font-bold text-[#0e1035] mb-6">{t("common.serviceDetail.faqTitle")}</h2>
+                  <h2 className="text-3xl font-bold text-[#171A54] mb-6">{t("common.serviceDetail.faqTitle")}</h2>
                   <div className="space-y-6">
                     {details.faqs.map((item: { question: string; answer: string }) => (
                       <article key={item.question} className="border-b border-slate-200 pb-5 last:border-b-0 last:pb-0">
-                        <h3 className="text-xl font-semibold text-[#0e1035] mb-2">{item.question}</h3>
+                        <h3 className="text-xl font-semibold text-[#171A54] mb-2">{item.question}</h3>
                         <p className="text-slate-600 leading-relaxed">{item.answer}</p>
                       </article>
                     ))}
@@ -219,7 +219,7 @@ export default function ServiceDetail() {
                   </p>
                   <div className="flex flex-wrap gap-3">
                     {details.relatedReferences.map((item: { path: string; label: string }) => (
-                      <Button key={item.path} asChild variant="outline" className="border-white/20 text-white bg-white/5 hover:bg-white/10">
+                      <Button key={item.path} asChild variant="outline" className="rounded-full px-5 border-white/20 text-white bg-white/5 hover:bg-primary hover:border-primary hover:text-white font-semibold transition-all duration-300">
                         <Link href={item.path}>{item.label}</Link>
                       </Button>
                     ))}
@@ -228,7 +228,7 @@ export default function ServiceDetail() {
               ) : null}
 
               {/* Gallery Section - Only for Engineering */}
-              {params.slug === "inzenjering" && (
+              {service.id === "inzenjering" && (
                 <Gallery
                   title={t("common.serviceDetail.galleryTitle")}
                   images={[
@@ -248,7 +248,7 @@ export default function ServiceDetail() {
               )}
 
               {/* Gallery Section - Only for Execution */}
-              {params.slug === "izvodjenje" && (
+              {service.id === "izvodjenje" && (
                 <Gallery
                   title={t("common.serviceDetail.galleryTitle")}
                   images={[
@@ -263,7 +263,7 @@ export default function ServiceDetail() {
               )}
 
               {/* Gallery Section - Only for Maintenance */}
-              {params.slug === "servis" && (
+              {service.id === "servis" && (
                 <Gallery
                   title={t("common.serviceDetail.galleryTitle")}
                   images={[
@@ -338,13 +338,13 @@ export default function ServiceDetail() {
               <div className="bg-white rounded-3xl p-8 border border-slate-200 shadow-xl shadow-slate-200/50 relative overflow-hidden group">
                 <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-[40px] group-hover:bg-primary/10 transition-colors" />
 
-                <h3 className="text-2xl font-bold text-[#0e1035] mb-3 relative z-10">{t("common.serviceDetail.needService")}</h3>
+                <h3 className="text-2xl font-bold text-[#171A54] mb-3 relative z-10">{t("common.serviceDetail.needService")}</h3>
                 <p className="text-slate-500 mb-8 text-sm leading-relaxed relative z-10">
                   {t("common.serviceDetail.contactText")}
                 </p>
 
                 <div className="grid gap-3 relative z-10">
-                  <Button className="w-full bg-primary hover:bg-primary/90 text-white shadow-lg shadow-primary/25 h-12 text-base" asChild>
+                  <Button className="w-full rounded-full bg-[#171A54] hover:bg-primary text-white font-semibold shadow-md hover:shadow-lg transition-all duration-300 h-12 text-base" asChild>
                     <Link href={l("/kontakt")}>
                       <FileText className="w-4 h-4 mr-2" />
                       {t("common.serviceDetail.requestQuote")}
@@ -352,7 +352,7 @@ export default function ServiceDetail() {
                   </Button>
                   <Button
                     variant="outline"
-                    className="w-full border-slate-200 bg-white text-[#0e1035] hover:bg-slate-50 hover:text-[#0e1035] h-12 text-base"
+                    className="w-full rounded-full border-[#171A54]/15 bg-white text-[#171A54] hover:border-primary/50 hover:bg-primary/5 hover:text-primary font-semibold transition-all duration-300 h-12 text-base"
                     asChild
                   >
                     <a href="tel:+381113757287">

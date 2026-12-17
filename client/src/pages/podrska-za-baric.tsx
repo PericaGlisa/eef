@@ -63,12 +63,12 @@ function CopyAccountButton({
   };
 
   const styles = copied
-    ? "bg-emerald-700 text-white border border-emerald-700"
+    ? "bg-primary text-white border border-primary shadow-sm"
     : variant === "navy"
-      ? "bg-[#171A54] text-white hover:bg-[#1F246E] border border-[#171A54]"
+      ? "bg-[#171A54] hover:bg-primary text-white border border-transparent shadow-sm hover:shadow-md"
       : variant === "onDark"
-        ? "bg-white text-[#171A54] hover:bg-slate-100 border border-white"
-        : "bg-white text-[#171A54] hover:bg-slate-100 border border-slate-300";
+        ? "bg-primary hover:bg-primary/90 text-white border border-white/15 shadow-sm hover:shadow-md"
+        : "bg-white text-[#171A54] border border-[#171A54]/15 hover:border-primary/50 hover:bg-primary/5 hover:text-primary";
 
   return (
     <button
@@ -76,7 +76,7 @@ function CopyAccountButton({
       onClick={handleCopy}
       aria-label={ariaLabel}
       aria-live="polite"
-      className={`inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition-colors cursor-pointer min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#171A54] focus-visible:ring-offset-2 ${styles} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-300 cursor-pointer min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${styles} ${className}`}
     >
       {copied ? (
         <>
@@ -172,17 +172,22 @@ export default function PodrskaZaBaric() {
   }, [qrModalOpen]);
 
   return (
-    <div className="min-h-screen bg-[#F7F6F3] font-sans text-slate-800 selection:bg-[#171A54]/15 selection:text-[#171A54] overflow-x-clip">
+    <div className="min-h-screen bg-[#F5F7FA] font-sans text-slate-700 selection:bg-primary selection:text-white overflow-x-clip">
       <Navbar />
 
-      {/* Header / Intro */}
-      <header className="bg-[#0E1035] text-white pt-36 pb-12 sm:pt-36 sm:pb-14 md:pt-40 md:pb-16">
-        <div className="container mx-auto px-4 sm:px-6 max-w-5xl">
+      {/* Header / Intro — matching eef.rs #0e1035 corporate navy */}
+      <header className="bg-[#0e1035] text-white pt-36 pb-14 sm:pt-36 sm:pb-16 md:pt-44 md:pb-20 relative overflow-hidden">
+        <div
+          className="absolute inset-0 bg-[url('/assets/noise.svg')] opacity-15 mix-blend-overlay pointer-events-none"
+          aria-hidden="true"
+        />
+
+        <div className="container mx-auto px-4 sm:px-6 max-w-5xl relative z-10">
           <nav
             aria-label={isEnglish ? "Breadcrumb" : "Navigacija"}
             className="flex items-center gap-2 text-xs text-slate-300 mb-5 sm:mb-6"
           >
-            <Link href={homeHref} className="hover:text-white transition-colors py-1">
+            <Link href={homeHref} className="hover:text-primary transition-colors py-1">
               {isEnglish ? "Home" : "Početna"}
             </Link>
             <span aria-hidden="true" className="text-slate-500">
@@ -193,12 +198,12 @@ export default function PodrskaZaBaric() {
             </span>
           </nav>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-8 lg:gap-10 items-center">
-            <div className="lg:col-span-7 space-y-3.5 sm:space-y-4 min-w-0">
-              <p className="text-xs uppercase tracking-[0.16em] text-slate-300">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <div className="lg:col-span-7 space-y-4 min-w-0">
+              <p className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-primary">
                 {isEnglish ? "Barič · December 12, 2026" : "Barič · 12. decembar 2026."}
               </p>
-              <h1 className="text-3xl min-[380px]:text-4xl md:text-5xl font-heading font-semibold text-white tracking-tight leading-tight">
+              <h1 className="text-3xl min-[380px]:text-4xl md:text-5xl font-heading font-bold text-white tracking-tight leading-tight">
                 {isEnglish ? "Support for Barič" : "Podrška za Barič"}
               </h1>
               <p className="text-slate-200 text-[15px] sm:text-lg leading-relaxed">
@@ -214,7 +219,7 @@ export default function PodrskaZaBaric() {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="overflow-hidden rounded-xl aspect-[16/10] sm:aspect-[4/3] bg-slate-950 border border-white/10">
+              <div className="overflow-hidden rounded-2xl aspect-[16/10] sm:aspect-[4/3] bg-[#0B0F19] border border-white/10 shadow-xl">
                 <img
                   src="/assets/podrska-baric-editorial.webp"
                   alt={
@@ -232,13 +237,13 @@ export default function PodrskaZaBaric() {
         </div>
       </header>
 
-      <main className="py-10 sm:py-12 md:py-16">
-        <div className="container mx-auto px-4 sm:px-6 max-w-5xl space-y-12 sm:space-y-14">
+      <main className="py-12 sm:py-16 md:py-20">
+        <div className="container mx-auto px-4 sm:px-6 max-w-5xl space-y-14 sm:space-y-16">
           {/* 1. FINANCIAL DONATIONS — CITIZENS */}
-          <section aria-labelledby="heading-donacije-gradjani" className="space-y-5 sm:space-y-6">
+          <section aria-labelledby="heading-donacije-gradjani" className="space-y-6">
             <h2
               id="heading-donacije-gradjani"
-              className="text-2xl sm:text-3xl font-heading font-semibold text-[#171A54] tracking-tight"
+              className="text-2xl sm:text-3xl font-heading font-bold text-[#171A54] tracking-tight"
             >
               {isEnglish ? "Financial Donations — Individuals" : "Novčane donacije — Građani"}
             </h2>
@@ -246,20 +251,20 @@ export default function PodrskaZaBaric() {
             {/* Red Cross of Serbia + IPS QR Code */}
             <article
               id="ips-qr"
-              className="scroll-mt-24 rounded-xl bg-white border border-slate-200 overflow-hidden"
+              className="scroll-mt-24 rounded-2xl bg-white border border-slate-200 shadow-sm overflow-hidden"
             >
               <div className="grid grid-cols-1 lg:grid-cols-12">
                 <div className="lg:col-span-7 p-5 sm:p-7 lg:p-8 flex flex-col justify-between gap-6 min-w-0">
-                  <div className="space-y-4 sm:space-y-5">
+                  <div className="space-y-5">
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <h3 className="text-lg sm:text-xl font-semibold text-[#171A54]">
+                      <h3 className="text-lg sm:text-xl font-bold text-[#171A54]">
                         {isEnglish ? "Red Cross of Serbia" : "Crveni krst Srbije"}
                       </h3>
                       <a
                         href="https://www.redcross.org.rs/"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-xs font-medium text-slate-600 hover:text-[#171A54] underline underline-offset-4 py-1"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#171A54] hover:text-primary transition-colors underline underline-offset-4 py-1"
                       >
                         <span>redcross.org.rs</span>
                         <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -267,7 +272,7 @@ export default function PodrskaZaBaric() {
                     </div>
 
                     <dl className="divide-y divide-slate-200 border-y border-slate-200 text-sm">
-                      <div className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div className="min-w-0">
                           <dt className="text-xs text-slate-500">
                             {isEnglish ? "RSD Account Number" : "Dinarski račun"}
@@ -289,12 +294,12 @@ export default function PodrskaZaBaric() {
                         />
                       </div>
 
-                      <div className="py-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div className="py-3.5 grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
                           <dt className="text-xs text-slate-500">
                             {isEnglish ? "Recipient" : "Primalac"}
                           </dt>
-                          <dd className="font-medium text-slate-900 mt-0.5">
+                          <dd className="font-semibold text-[#171A54] mt-0.5">
                             {isEnglish
                               ? "Red Cross of Serbia, Simina 19, Belgrade"
                               : "Crveni krst Srbije, Simina 19, Beograd"}
@@ -304,18 +309,18 @@ export default function PodrskaZaBaric() {
                           <dt className="text-xs text-slate-500">
                             {isEnglish ? "Bank" : "Banka"}
                           </dt>
-                          <dd className="font-medium text-slate-900 mt-0.5">
+                          <dd className="font-semibold text-[#171A54] mt-0.5">
                             {isEnglish ? "NLB Bank AD Belgrade" : "NLB banka AD Beograd"}
                           </dd>
                         </div>
                       </div>
 
-                      <div className="py-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div className="py-3.5 grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
                           <dt className="text-xs text-slate-500">
                             {isEnglish ? "Payment purpose" : "Svrha uplate"}
                           </dt>
-                          <dd className="font-medium text-slate-900 mt-0.5">
+                          <dd className="font-semibold text-[#171A54] mt-0.5">
                             {isEnglish ? "Pomoć za Barič (Aid for Barič)" : "Pomoć za Barič"}
                           </dd>
                         </div>
@@ -323,7 +328,7 @@ export default function PodrskaZaBaric() {
                           <dt className="text-xs text-slate-500">
                             {isEnglish ? "Payment code (domestic slip)" : "Šifra plaćanja (uplatnica)"}
                           </dt>
-                          <dd className="font-mono font-medium text-slate-900 mt-0.5">289</dd>
+                          <dd className="font-mono font-semibold text-[#171A54] mt-0.5">289</dd>
                         </div>
                       </div>
                     </dl>
@@ -331,8 +336,8 @@ export default function PodrskaZaBaric() {
                 </div>
 
                 {/* IPS QR block */}
-                <div className="lg:col-span-5 bg-[#FAF9F6] border-t lg:border-t-0 lg:border-l border-slate-200 p-5 sm:p-7 lg:p-8 flex flex-col items-center justify-center text-center space-y-4">
-                  <p className="text-sm font-semibold text-[#171A54]">
+                <div className="lg:col-span-5 bg-[#F5F7FA] border-t lg:border-t-0 lg:border-l border-slate-200 p-5 sm:p-7 lg:p-8 flex flex-col items-center justify-center text-center space-y-4">
+                  <p className="text-sm font-bold text-[#171A54]">
                     {isEnglish ? "NBS IPS QR Code" : "NBS IPS QR kod"}
                   </p>
 
@@ -344,7 +349,7 @@ export default function PodrskaZaBaric() {
                         ? "Enlarge IPS QR code for easier scanning"
                         : "Uvećaj IPS QR kod za lakše skeniranje"
                     }
-                    className="w-44 h-44 min-[375px]:w-52 min-[375px]:h-52 rounded-xl bg-white p-2.5 border border-slate-200 hover:border-[#171A54]/40 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#171A54]"
+                    className="w-44 h-44 min-[375px]:w-52 min-[375px]:h-52 rounded-2xl bg-white p-3 border border-slate-200 hover:border-primary/50 shadow-sm transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                   >
                     <img
                       src="/assets/crveni-krst-ips-qr.png"
@@ -363,7 +368,7 @@ export default function PodrskaZaBaric() {
                     <button
                       type="button"
                       onClick={() => setQrModalOpen(true)}
-                      className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 px-3 py-2 min-h-[42px] text-xs font-medium text-[#171A54] transition-colors cursor-pointer"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-full bg-white border border-[#171A54]/15 hover:border-primary/50 hover:bg-primary/5 hover:text-primary px-3 py-2 min-h-[42px] text-xs font-semibold text-[#171A54] transition-all duration-300 cursor-pointer"
                     >
                       <Maximize2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                       <span>{isEnglish ? "Enlarge" : "Uvećaj"}</span>
@@ -371,7 +376,7 @@ export default function PodrskaZaBaric() {
                     <a
                       href="/assets/crveni-krst-ips-qr.png"
                       download="crveni-krst-ips-qr.png"
-                      className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 px-3 py-2 min-h-[42px] text-xs font-medium text-[#171A54] transition-colors"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-full bg-white border border-[#171A54]/15 hover:border-primary/50 hover:bg-primary/5 hover:text-primary px-3 py-2 min-h-[42px] text-xs font-semibold text-[#171A54] transition-all duration-300"
                     >
                       <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                       <span>{isEnglish ? "Save QR" : "Sačuvaj QR"}</span>
@@ -388,9 +393,9 @@ export default function PodrskaZaBaric() {
             </article>
 
             {/* Other official channels: Treasury, SPC SMS 2844, Donacije.rs */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               {/* Ministry of Finance — Treasury Administration */}
-              <article className="rounded-xl bg-white border border-slate-200 p-5 sm:p-6 flex flex-col justify-between gap-5 min-w-0">
+              <article className="rounded-2xl bg-white border border-slate-200 hover:border-primary/40 transition-colors duration-300 p-6 flex flex-col justify-between gap-5 min-w-0 shadow-sm">
                 <div className="space-y-3">
                   <div>
                     <p className="text-xs text-slate-500">
@@ -398,7 +403,7 @@ export default function PodrskaZaBaric() {
                         ? "Government of Serbia · Treasury Administration"
                         : "Vlada Srbije · Uprava za trezor"}
                     </p>
-                    <h3 className="text-lg font-semibold text-[#171A54] mt-0.5">
+                    <h3 className="text-lg font-bold text-[#171A54] mt-0.5">
                       {isEnglish ? "Ministry of Finance" : "Ministarstvo finansija"}
                     </h3>
                   </div>
@@ -420,7 +425,7 @@ export default function PodrskaZaBaric() {
                           ? "Foreign Currency Account (international)"
                           : "Devizni račun (inostranstvo)"}
                       </span>
-                      <span className="font-mono font-semibold text-slate-800 tabular-nums whitespace-nowrap">
+                      <span className="font-mono font-semibold text-slate-700 tabular-nums whitespace-nowrap">
                         840-19855-24
                       </span>
                     </div>
@@ -444,7 +449,7 @@ export default function PodrskaZaBaric() {
                     href="https://www.mfin.gov.rs/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs text-slate-600 hover:text-[#171A54] underline underline-offset-4 py-1"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-slate-600 hover:text-primary transition-colors underline underline-offset-4 py-1"
                   >
                     <span>
                       {isEnglish
@@ -457,13 +462,13 @@ export default function PodrskaZaBaric() {
               </article>
 
               {/* Humanitarian SMS (SPC) */}
-              <article className="rounded-xl bg-white border border-slate-200 p-5 sm:p-6 flex flex-col justify-between gap-5 min-w-0">
+              <article className="rounded-2xl bg-white border border-slate-200 hover:border-primary/40 transition-colors duration-300 p-6 flex flex-col justify-between gap-5 min-w-0 shadow-sm">
                 <div className="space-y-3">
                   <div>
                     <p className="text-xs text-slate-500">
                       {isEnglish ? "Serbian Orthodox Church" : "Srpska pravoslavna crkva"}
                     </p>
-                    <h3 className="text-lg font-semibold text-[#171A54] mt-0.5">
+                    <h3 className="text-lg font-bold text-[#171A54] mt-0.5">
                       {isEnglish ? "Humanitarian SMS" : "Humanitarni SMS"}
                     </h3>
                   </div>
@@ -472,7 +477,7 @@ export default function PodrskaZaBaric() {
                     <span className="text-3xl font-mono font-bold text-[#171A54] tracking-wider tabular-nums">
                       2844
                     </span>
-                    <span className="text-xs font-medium text-slate-600">
+                    <span className="text-xs font-medium text-slate-500">
                       {isEnglish ? "200 RSD (Serbian networks)" : "200 RSD (sve mreže)"}
                     </span>
                   </div>
@@ -482,22 +487,22 @@ export default function PodrskaZaBaric() {
                       <>
                         International transfers via the Archdiocese of Belgrade and Karlovci —
                         SWIFT/BIC:{" "}
-                        <span className="font-mono font-semibold text-slate-900">RZBSRSBG</span>{" "}
+                        <span className="font-mono font-semibold text-[#171A54]">RZBSRSBG</span>{" "}
                         (RSD account:{" "}
-                        <span className="font-mono text-slate-800 whitespace-nowrap">
+                        <span className="font-mono text-[#171A54] whitespace-nowrap">
                           205-58219-31
                         </span>
-                        , reference <span className="font-mono text-slate-800">230102</span>).
+                        , reference <span className="font-mono text-[#171A54]">230102</span>).
                       </>
                     ) : (
                       <>
                         Devizne uplate preko Arhiepiskopije beogradsko-karlovačke — SWIFT/BIC:{" "}
-                        <span className="font-mono font-semibold text-slate-900">RZBSRSBG</span>{" "}
+                        <span className="font-mono font-semibold text-[#171A54]">RZBSRSBG</span>{" "}
                         (dinarski račun:{" "}
-                        <span className="font-mono text-slate-800 whitespace-nowrap">
+                        <span className="font-mono text-[#171A54] whitespace-nowrap">
                           205-58219-31
                         </span>
-                        , poziv na broj <span className="font-mono text-slate-800">230102</span>).
+                        , poziv na broj <span className="font-mono text-[#171A54]">230102</span>).
                       </>
                     )}
                   </p>
@@ -506,7 +511,7 @@ export default function PodrskaZaBaric() {
                 <div className="space-y-2.5">
                   <a
                     href="sms:2844"
-                    className="inline-flex items-center justify-center rounded-lg bg-[#171A54] hover:bg-[#1F246E] text-white px-4 py-2.5 text-sm font-medium transition-colors min-h-[44px] w-full"
+                    className="inline-flex items-center justify-center rounded-full bg-[#171A54] hover:bg-primary text-white px-5 py-2.5 text-sm font-semibold transition-all duration-300 shadow-sm hover:shadow-md min-h-[44px] w-full"
                   >
                     {isEnglish ? "Send SMS to 2844" : "Pošalji SMS na 2844"}
                   </a>
@@ -514,7 +519,7 @@ export default function PodrskaZaBaric() {
                     href="https://spc.rs/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs text-slate-600 hover:text-[#171A54] underline underline-offset-4 py-1"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-slate-600 hover:text-primary transition-colors underline underline-offset-4 py-1"
                   >
                     <span>{isEnglish ? "Source: spc.rs" : "Izvor: spc.rs"}</span>
                     <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
@@ -523,13 +528,13 @@ export default function PodrskaZaBaric() {
               </article>
 
               {/* Online Card Donation — Donacije.rs */}
-              <article className="rounded-xl bg-white border border-slate-200 p-5 sm:p-6 flex flex-col justify-between gap-5 md:col-span-2 lg:col-span-1 min-w-0">
+              <article className="rounded-2xl bg-white border border-slate-200 hover:border-primary/40 transition-colors duration-300 p-6 flex flex-col justify-between gap-5 md:col-span-2 lg:col-span-1 min-w-0 shadow-sm">
                 <div className="space-y-3">
                   <div>
                     <p className="text-xs text-slate-500">
                       {isEnglish ? "Online card donation" : "Onlajn donacija karticom"}
                     </p>
-                    <h3 className="text-lg font-semibold text-[#171A54] mt-0.5">
+                    <h3 className="text-lg font-bold text-[#171A54] mt-0.5">
                       {isEnglish ? "Solidarity for Barič" : "Solidarnost za Barič"}
                     </h3>
                   </div>
@@ -538,12 +543,12 @@ export default function PodrskaZaBaric() {
                     {isEnglish ? (
                       <>
                         Donate by payment card from Serbia or abroad via the verified{" "}
-                        <span className="font-medium text-slate-900">Donacije.rs</span> platform.
+                        <span className="font-semibold text-[#171A54]">Donacije.rs</span> platform.
                       </>
                     ) : (
                       <>
                         Donacija platnom karticom iz zemlje i inostranstva preko platforme{" "}
-                        <span className="font-medium text-slate-900">Donacije.rs</span>.
+                        <span className="font-semibold text-[#171A54]">Donacije.rs</span>.
                       </>
                     )}
                   </p>
@@ -553,7 +558,7 @@ export default function PodrskaZaBaric() {
                   href="https://www.donacije.rs/projekat/solidarnost-za-baric/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#171A54] hover:bg-[#1F246E] text-white px-4 py-2.5 text-sm font-medium transition-colors min-h-[44px] w-full"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#171A54] hover:bg-primary text-white px-5 py-2.5 text-sm font-semibold transition-all duration-300 shadow-sm hover:shadow-md min-h-[44px] w-full"
                 >
                   <span>{isEnglish ? "Donate on Donacije.rs" : "Doniraj na Donacije.rs"}</span>
                   <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -562,27 +567,27 @@ export default function PodrskaZaBaric() {
             </div>
           </section>
 
-          {/* 2. CORPORATE & BUSINESS SUPPORT */}
+          {/* 2. CORPORATE & BUSINESS SUPPORT — matching #0e1035 brand container */}
           <section
             id="pomoc-privrede"
             aria-labelledby="heading-pomoc-privrede"
-            className="scroll-mt-24 rounded-xl bg-[#11153B] text-white p-5 sm:p-7 lg:p-8 space-y-5"
+            className="scroll-mt-24 rounded-3xl bg-[#0e1035] text-white p-6 sm:p-8 lg:p-10 space-y-6 shadow-xl border border-white/10"
           >
             <div className="space-y-1.5">
-              <p className="text-xs uppercase tracking-[0.14em] text-slate-300">
+              <p className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-primary">
                 {isEnglish
                   ? "For legal entities and business partners"
                   : "Za pravna lica i poslovne partnere"}
               </p>
               <h2
                 id="heading-pomoc-privrede"
-                className="text-2xl sm:text-3xl font-heading font-semibold text-white tracking-tight"
+                className="text-2xl sm:text-3xl font-heading font-bold text-white tracking-tight"
               >
                 {isEnglish ? "Corporate & Business Support" : "Pomoć privrede i kompanija"}
               </h2>
             </div>
 
-            <div className="rounded-lg bg-white/[0.06] border border-white/15 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="rounded-2xl bg-white/[0.05] border border-white/10 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="space-y-1 min-w-0">
                 <p className="text-sm font-semibold text-white">
                   {isEnglish
@@ -616,14 +621,14 @@ export default function PodrskaZaBaric() {
                 </span>
                 <a
                   href="tel:+381668750600"
-                  className="text-white font-mono hover:underline whitespace-nowrap py-0.5"
+                  className="text-white hover:text-primary font-mono font-semibold transition-colors whitespace-nowrap py-0.5"
                 >
                   066 875 06 00
                 </a>
                 <span aria-hidden="true">·</span>
                 <a
                   href="mailto:kriznistab@pks.rs"
-                  className="text-white hover:underline break-all py-0.5"
+                  className="text-white hover:text-primary font-semibold transition-colors break-all py-0.5"
                 >
                   kriznistab@pks.rs
                 </a>
@@ -632,7 +637,7 @@ export default function PodrskaZaBaric() {
                 href="https://pks.rs/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-white hover:underline shrink-0 self-start sm:self-center py-0.5"
+                className="inline-flex items-center gap-1 text-white hover:text-primary font-semibold transition-colors shrink-0 self-start sm:self-center py-0.5"
               >
                 <span>pks.rs</span>
                 <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -641,26 +646,26 @@ export default function PodrskaZaBaric() {
           </section>
 
           {/* 3. IMPORTANT SERVICE INFORMATION */}
-          <section aria-labelledby="heading-servisne-informacije" className="space-y-4 sm:space-y-5">
+          <section aria-labelledby="heading-servisne-informacije" className="space-y-5">
             <h2
               id="heading-servisne-informacije"
-              className="text-2xl sm:text-3xl font-heading font-semibold text-[#171A54] tracking-tight"
+              className="text-2xl sm:text-3xl font-heading font-bold text-[#171A54] tracking-tight"
             >
               {isEnglish ? "Important Service Updates" : "Važne servisne informacije"}
             </h2>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div
                 role="region"
                 aria-label={isEnglish ? "In-kind donations notice" : "Obaveštenje o robnoj pomoći"}
-                className="rounded-xl bg-white border border-slate-200 border-l-4 border-l-amber-600 p-5 sm:p-6 space-y-2"
+                className="rounded-2xl bg-white border border-slate-200 border-l-4 border-l-[#171A54] p-6 space-y-2 shadow-sm"
               >
-                <h3 className="text-base font-semibold text-[#171A54]">
+                <h3 className="text-base font-bold text-[#171A54]">
                   {isEnglish
                     ? "Material / in-kind aid — collection suspended"
                     : "Robna pomoć — prijem je obustavljen"}
                 </h3>
-                <p className="text-sm text-slate-700 leading-relaxed">
+                <p className="text-sm text-slate-600 leading-relaxed">
                   {isEnglish
                     ? "The Red Cross of Serbia has temporarily suspended the collection of material and in-kind donations as storage capacities are full. Financial donations are currently the sole priority."
                     : "Crveni krst Srbije privremeno je obustavio prijem robne i materijalne pomoći jer su skladišni kapaciteti na terenu popunjeni. Trenutni prioritet su isključivo novčane donacije."}
@@ -670,14 +675,14 @@ export default function PodrskaZaBaric() {
               <div
                 role="region"
                 aria-label={isEnglish ? "Blood donation status" : "Status dobrovoljnog davanja krvi"}
-                className="rounded-xl bg-white border border-slate-200 border-l-4 border-l-[#171A54] p-5 sm:p-6 space-y-2.5"
+                className="rounded-2xl bg-white border border-slate-200 border-l-4 border-l-primary p-6 space-y-2.5 shadow-sm"
               >
-                <h3 className="text-base font-semibold text-[#171A54]">
+                <h3 className="text-base font-bold text-[#171A54]">
                   {isEnglish
                     ? "Blood donation — please postpone for next week"
                     : "Davanje krvi — privremeno odložiti"}
                 </h3>
-                <p className="text-sm text-slate-700 leading-relaxed">
+                <p className="text-sm text-slate-600 leading-relaxed">
                   {isEnglish
                     ? "Nearly 2,300 blood units have been collected and reserves are currently stable. The Blood Transfusion Institute of Serbia (Svetog Save 39, Belgrade) appealed to citizens to temporarily postpone donations until next week."
                     : "Prikupljeno je skoro 2.300 jedinica krvi i zalihe su stabilne. Institut za transfuziju krvi Srbije (Svetog Save 39, Beograd) apelovao je da se davanje krvi privremeno odloži za narednu sedmicu."}
@@ -686,7 +691,7 @@ export default function PodrskaZaBaric() {
                   href="https://itks.rs/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-[#171A54] hover:underline underline-offset-4 py-1"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#171A54] hover:text-primary transition-colors underline underline-offset-4 py-1"
                 >
                   <span>
                     {isEnglish
@@ -700,10 +705,10 @@ export default function PodrskaZaBaric() {
           </section>
 
           {/* 4. FREE PSYCHOLOGICAL SUPPORT (24/7) */}
-          <section aria-labelledby="heading-psiholoska-podrska" className="space-y-4 sm:space-y-5">
+          <section aria-labelledby="heading-psiholoska-podrska" className="space-y-5">
             <h2
               id="heading-psiholoska-podrska"
-              className="text-2xl sm:text-3xl font-heading font-semibold text-[#171A54] tracking-tight"
+              className="text-2xl sm:text-3xl font-heading font-bold text-[#171A54] tracking-tight"
             >
               {isEnglish
                 ? "Free Psychological Support (24/7)"
@@ -714,10 +719,10 @@ export default function PodrskaZaBaric() {
               {psychologicalLines.map((line) => (
                 <div
                   key={line.phone}
-                  className="rounded-xl bg-white border border-slate-200 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                  className="rounded-2xl bg-white border border-slate-200 hover:border-primary/40 transition-colors duration-300 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm"
                 >
                   <div className="space-y-1 min-w-0">
-                    <h3 className="text-base font-semibold text-[#171A54]">{line.name}</h3>
+                    <h3 className="text-base font-bold text-[#171A54]">{line.name}</h3>
                     <p className="text-xs text-slate-600 leading-relaxed">{line.meta}</p>
                   </div>
                   <a
@@ -727,7 +732,7 @@ export default function PodrskaZaBaric() {
                         ? `Call ${line.name} at ${line.phone}`
                         : `Pozovi ${line.name} na broj ${line.phone}`
                     }
-                    className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-[#171A54] hover:bg-[#1F246E] text-white px-4 py-2.5 text-sm font-mono font-bold tracking-wider whitespace-nowrap shrink-0 min-h-[46px] transition-colors"
+                    className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#171A54] hover:bg-primary text-white px-5 py-2.5 text-sm font-mono font-bold tracking-wider whitespace-nowrap shrink-0 min-h-[46px] transition-all duration-300 shadow-sm hover:shadow-md"
                   >
                     <Phone className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     <span>{line.phone}</span>
@@ -735,9 +740,9 @@ export default function PodrskaZaBaric() {
                 </div>
               ))}
 
-              <div className="rounded-xl bg-white border border-slate-200 p-5 flex flex-col justify-between gap-3">
+              <div className="rounded-2xl bg-white border border-slate-200 hover:border-primary/40 transition-colors duration-300 p-5 flex flex-col justify-between gap-3 shadow-sm">
                 <div>
-                  <h3 className="text-base font-semibold text-[#171A54]">
+                  <h3 className="text-base font-bold text-[#171A54]">
                     {isEnglish
                       ? "Psychological Support — Faculty of Philosophy, Belgrade"
                       : "Psihološka podrška Filozofskog fakulteta u Beogradu"}
@@ -746,10 +751,10 @@ export default function PodrskaZaBaric() {
                     {isEnglish ? "Free online support" : "Besplatna onlajn podrška"}
                   </p>
                 </div>
-                <div className="flex flex-col min-[420px]:flex-row flex-wrap items-start min-[420px]:items-center gap-x-4 gap-y-2 text-xs font-medium text-[#171A54]">
+                <div className="flex flex-col min-[420px]:flex-row flex-wrap items-start min-[420px]:items-center gap-x-4 gap-y-2 text-xs font-semibold text-[#171A54]">
                   <a
                     href="mailto:psiholoskapodrskastudentima@gmail.com"
-                    className="hover:underline break-all py-0.5"
+                    className="hover:text-primary transition-colors underline underline-offset-4 break-all py-0.5"
                   >
                     psiholoskapodrskastudentima@gmail.com
                   </a>
@@ -757,7 +762,7 @@ export default function PodrskaZaBaric() {
                     href="https://www.instagram.com/psiholoskapodrskastudentima/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 hover:underline py-0.5"
+                    className="inline-flex items-center gap-1 hover:text-primary transition-colors py-0.5"
                   >
                     <span>@psiholoskapodrskastudentima</span>
                     <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
@@ -774,15 +779,15 @@ export default function PodrskaZaBaric() {
                 {isEnglish ? (
                   <>
                     Information gathered from official sources.{" "}
-                    <span className="font-semibold text-slate-800">
-                      Last updated: December 15, 2026.
+                    <span className="font-semibold text-[#171A54]">
+                      Last updated: December 17, 2026.
                     </span>
                   </>
                 ) : (
                   <>
                     Informacije su prikupljene iz zvaničnih izvora.{" "}
-                    <span className="font-semibold text-slate-800">
-                      Poslednje ažuriranje: 15. decembar 2026.
+                    <span className="font-semibold text-[#171A54]">
+                      Poslednje ažuriranje: 17. decembar 2026.
                     </span>
                   </>
                 )}
@@ -795,9 +800,12 @@ export default function PodrskaZaBaric() {
             </div>
             <Link
               href={homeHref}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#171A54] hover:underline shrink-0 py-1 self-start sm:self-center"
+              className="group inline-flex items-center gap-2 rounded-full border border-[#171A54]/15 bg-white hover:border-primary/50 hover:bg-primary/5 hover:text-primary px-5 py-2.5 text-sm font-semibold text-[#171A54] transition-all duration-300 shrink-0 self-start sm:self-center"
             >
-              <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+              <ArrowLeft
+                className="w-4 h-4 transition-transform duration-300 group-hover:-translate-x-0.5"
+                aria-hidden="true"
+              />
               <span>{isEnglish ? "Back to home" : "Nazad na početnu"}</span>
             </Link>
           </footer>
@@ -813,11 +821,11 @@ export default function PodrskaZaBaric() {
           aria-modal="true"
           aria-labelledby="qr-modal-title"
           onClick={() => setQrModalOpen(false)}
-          className="fixed inset-0 z-[100] bg-black/75 flex items-center justify-center p-4"
+          className="fixed inset-0 z-[100] bg-[#0e1035]/80 backdrop-blur-sm flex items-center justify-center p-4"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[340px] rounded-xl bg-white p-5 sm:p-6 text-center space-y-4 relative shadow-2xl"
+            className="w-full max-w-[340px] rounded-2xl bg-white p-5 sm:p-6 text-center space-y-4 relative shadow-2xl border border-slate-200"
           >
             <button
               type="button"
@@ -827,19 +835,19 @@ export default function PodrskaZaBaric() {
                   ? "Close enlarged IPS QR code view"
                   : "Zatvori uvećani prikaz IPS QR koda"
               }
-              className="absolute top-3 right-3 w-10 h-10 rounded-lg hover:bg-slate-100 text-slate-700 flex items-center justify-center cursor-pointer"
+              className="absolute top-3 right-3 w-10 h-10 rounded-full hover:bg-slate-100 text-[#171A54] flex items-center justify-center transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" aria-hidden="true" />
             </button>
 
             <div className="pt-1 pr-6 text-left sm:text-center sm:pr-0">
-              <h3 id="qr-modal-title" className="text-base sm:text-lg font-semibold text-[#171A54]">
+              <h3 id="qr-modal-title" className="text-base sm:text-lg font-bold text-[#171A54]">
                 {isEnglish ? "Red Cross of Serbia — IPS QR" : "Crveni krst Srbije — IPS QR"}
               </h3>
               <p className="text-xs text-slate-600 mt-0.5 font-mono">205-32824-71</p>
             </div>
 
-            <div className="mx-auto w-full max-w-[272px] aspect-square rounded-lg border border-slate-200 p-2 bg-white">
+            <div className="mx-auto w-full max-w-[272px] aspect-square rounded-2xl border border-slate-200 p-2.5 bg-white">
               <img
                 src="/assets/crveni-krst-ips-qr.png"
                 alt={

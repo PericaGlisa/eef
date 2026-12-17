@@ -142,7 +142,7 @@ export function Footer() {
             © {new Date().getFullYear()} Eko Elektrofrigo. {t("common.allRightsReserved")}
           </p>
           <div className="order-1 md:order-2 flex gap-4 text-xs text-slate-500 flex-wrap justify-center">
-             <Link href={l("/podrska-za-baric")} className="text-amber-100/80 hover:text-amber-100 transition-colors font-medium">
+             <Link href={l("/podrska-za-baric")} className="text-white/80 hover:text-primary transition-colors font-medium">
                {isEnglish ? "Support for Barič" : "Podrška za Barič"}
              </Link>
              <Link href={l("/politika-privatnosti")} className="hover:text-white transition-colors">{t("common.privacyPolicy")}</Link>

@@ -37,36 +37,24 @@ export default function Contact() {
       desc: t("contact.cardSalesDesc"),
       email: "prodaja@eef.rs",
       icon: Zap,
-      color: "text-yellow-500",
-      bg: "bg-yellow-500/10",
-      border: "hover:border-yellow-500/50"
     },
     {
       title: t("contact.cardTech"),
       desc: t("contact.cardTechDesc"),
       email: "tehnika@eef.rs",
       icon: ShieldCheck,
-      color: "text-blue-500",
-      bg: "bg-blue-500/10",
-      border: "hover:border-blue-500/50"
     },
     {
       title: t("contact.cardService"),
       desc: t("contact.cardServiceDesc"),
       email: "servis@eef.rs",
       icon: Clock,
-      color: "text-red-500",
-      bg: "bg-red-500/10",
-      border: "hover:border-red-500/50"
     },
     {
       title: t("contact.cardGeneral"),
       desc: t("contact.cardGeneralDesc"),
       email: "office@eef.rs",
       icon: Users,
-      color: "text-green-500",
-      bg: "bg-green-500/10",
-      border: "hover:border-green-500/50"
     }
   ], [t]);
 
@@ -133,7 +121,7 @@ export default function Contact() {
               animate={{ opacity: 1, y: 0 }}
               className="text-5xl md:text-7xl lg:text-8xl font-heading font-bold text-white mb-8 leading-tight tracking-tight drop-shadow-lg"
             >
-              {t("contact.heroTitle1")} <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-green-300">{t("contact.heroTitle2")}</span>
+              {t("contact.heroTitle1")} <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-emerald-300">{t("contact.heroTitle2")}</span>
             </motion.h1>
 
             <p className="text-xl md:text-2xl text-white/60 mb-12 max-w-2xl mx-auto leading-relaxed font-light">
@@ -175,7 +163,7 @@ export default function Contact() {
       </section>
 
       {/* Main Content Section */}
-      <section className="py-20 bg-white relative">
+      <section className="py-20 bg-[#F5F7FA] relative">
         <div className="container mx-auto px-6 relative z-10">
           
           {/* Direct Contact Grid */}
@@ -186,10 +174,10 @@ export default function Contact() {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.1 }}
-                className={`bg-[#F1F5F9] border border-slate-200 p-6 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 group ${card.border}`}
+                className="bg-white border border-slate-200 hover:border-primary/50 p-6 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 group"
               >
-                <div className={`w-12 h-12 rounded-lg ${card.bg} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
-                  <card.icon className={`w-6 h-6 ${card.color}`} />
+                <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white flex items-center justify-center mb-4 transition-colors duration-300">
+                  <card.icon className="w-6 h-6" />
                 </div>
                 <h3 className="text-[#171A54] font-bold text-lg mb-1">{card.title}</h3>
                 <p className="text-slate-600 text-xs mb-4">{card.desc}</p>
@@ -208,7 +196,7 @@ export default function Contact() {
                 <h3 className="text-2xl font-heading font-bold text-[#171A54]">
                   {t("contact.formTitle")}
                 </h3>
-                <div className="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-bold uppercase tracking-wider">
+                <div className="px-3 py-1 bg-primary/10 text-primary rounded-full text-xs font-bold uppercase tracking-wider">
                   {t("contact.formResponseTime")}
                 </div>
               </div>
@@ -479,7 +467,7 @@ export default function Contact() {
                 
                 <Button
                   size="lg"
-                  className="w-full bg-[#171A54] hover:bg-primary text-white font-bold h-14 text-lg rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-1"
+                  className="w-full bg-[#171A54] hover:bg-primary text-white font-bold h-14 text-lg rounded-full transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5"
                   disabled={isSubmitting}
                 >
                   {isSubmitting ? t("contact.submitting") : t("contact.submit")} <ArrowRight className="ml-2 w-5 h-5" />
@@ -492,10 +480,10 @@ export default function Contact() {
                <div className="relative group rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
                   <div className="absolute inset-0 bg-[#171A54]/20 z-10 pointer-events-none group-hover:bg-transparent transition-colors duration-500" />
                   
-                  <div className="absolute top-6 left-6 z-20 bg-white/90 backdrop-blur px-4 py-2 rounded-lg shadow-lg flex items-center gap-2">
-                    <span className="relative flex h-3 w-3">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-75"></span>
-                      <span className="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+                  <div className="absolute top-6 left-6 z-20 bg-white/95 backdrop-blur px-4 py-2 rounded-full shadow-lg flex items-center gap-2">
+                    <span className="relative flex h-2.5 w-2.5">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                      <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary"></span>
                     </span>
                     <span className="text-xs font-bold text-[#171A54] uppercase tracking-wider">{t("contact.mapHqStatus")}</span>
                   </div>
@@ -516,7 +504,7 @@ export default function Contact() {
                         </div>
                         <div>
                            <h4 className="font-bold text-[#171A54] text-lg">Svetolika Nikačevića 11</h4>
-                           <p className="text-slate-500 text-sm mb-3">11000 Beograd, Srbija</p>
+                           <p className="text-slate-500 text-sm mb-3">{isEnglish ? "11000 Belgrade, Serbia" : "11000 Beograd, Srbija"}</p>
                            <a 
                              href="https://maps.google.com/?q=Svetolika+Nika%C4%8Devi%C4%87a+11,+Beograd" 
                              target="_blank" 
@@ -532,16 +520,16 @@ export default function Contact() {
 
                {/* Phone Cards */}
                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-all group cursor-pointer">
-                    <Phone className="w-6 h-6 text-slate-300 mb-4 group-hover:text-primary transition-colors" />
+                  <a href="tel:+381113757287" className="bg-white p-6 rounded-2xl border border-slate-200 hover:border-primary/40 shadow-sm hover:shadow-md transition-all group block">
+                    <Phone className="w-6 h-6 text-slate-400 mb-4 group-hover:text-primary transition-colors" />
                     <div className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">{t("contact.phoneCentral1")}</div>
-                    <a href="tel:+381113757287" className="text-xl font-heading font-bold text-[#171A54] block">+381 11 375 72 87</a>
-                  </div>
-                  <div className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-all group cursor-pointer">
-                    <Phone className="w-6 h-6 text-slate-300 mb-4 group-hover:text-primary transition-colors" />
+                    <span className="text-xl font-heading font-bold text-[#171A54] group-hover:text-primary transition-colors block">+381 11 375 72 87</span>
+                  </a>
+                  <a href="tel:+381113757288" className="bg-white p-6 rounded-2xl border border-slate-200 hover:border-primary/40 shadow-sm hover:shadow-md transition-all group block">
+                    <Phone className="w-6 h-6 text-slate-400 mb-4 group-hover:text-primary transition-colors" />
                     <div className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">{t("contact.phoneCentral2")}</div>
-                    <a href="tel:+381113757288" className="text-xl font-heading font-bold text-[#171A54] block">+381 11 375 72 88</a>
-                  </div>
+                    <span className="text-xl font-heading font-bold text-[#171A54] group-hover:text-primary transition-colors block">+381 11 375 72 88</span>
+                  </a>
                </div>
 
             </div>

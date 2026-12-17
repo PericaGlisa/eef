@@ -36,37 +36,37 @@ export function BaricSolidarityBanner() {
   return (
     <section
       aria-labelledby="baric-solidarity-heading"
-      className="bg-[#F6F5F1] border-y border-slate-200/90 py-10 sm:py-12 md:py-16 relative z-20 overflow-x-clip"
+      className="bg-[#F5F7FA] border-y border-slate-200/90 py-12 sm:py-16 md:py-20 relative z-20 overflow-x-clip"
     >
       <div className="container mx-auto px-4 sm:px-6 max-w-6xl">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-8 lg:gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Editorial Text & Direct Action */}
-          <div className="lg:col-span-7 space-y-4 sm:space-y-5 min-w-0">
-            <p className="text-xs font-medium uppercase tracking-[0.14em] text-slate-500">
+          <div className="lg:col-span-7 space-y-5 min-w-0">
+            <p className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-primary">
               {isEnglish ? "Barič · December 12, 2026" : "Barič · 12. decembar 2026."}
             </p>
 
             <h2
               id="baric-solidarity-heading"
-              className="text-2xl min-[380px]:text-3xl sm:text-4xl font-heading font-semibold text-[#171A54] tracking-tight leading-tight"
+              className="text-3xl sm:text-4xl md:text-5xl font-heading font-bold text-[#171A54] tracking-tight leading-tight"
             >
               {isEnglish ? "Solidarity with Barič" : "Solidarnost sa Baričem"}
             </h2>
 
-            <p className="text-slate-700 text-[15px] sm:text-[17px] leading-relaxed max-w-2xl">
+            <p className="text-slate-600 text-[15px] sm:text-[17px] leading-relaxed max-w-2xl">
               {isEnglish
                 ? "We express our deepest condolences to the families of the victims and our sincere support to the injured and all residents of Barič. In one place, we have gathered verified channels for financial aid and free psychological support."
                 : "Izražavamo duboko saučešće porodicama nastradalih i iskrenu podršku povređenima i svim meštanima Bariča. Na jednom mestu objedinili smo proverene kanale za novčanu pomoć i besplatnu psihološku podršku."}
             </p>
 
             {/* Mobile-First Responsive Key Details */}
-            <div className="border-t border-slate-200/90 pt-4 space-y-3 sm:space-y-0 sm:flex sm:flex-wrap sm:items-center sm:gap-x-6 sm:gap-y-2.5 text-sm text-slate-700">
+            <div className="border-t border-slate-200 pt-4 space-y-3 sm:space-y-0 sm:flex sm:flex-wrap sm:items-center sm:gap-x-6 sm:gap-y-2.5 text-sm text-slate-600">
               <div className="flex items-center justify-between sm:justify-start gap-2.5">
                 <div className="flex flex-wrap items-baseline gap-x-2 min-w-0">
                   <span className="text-slate-500 text-xs sm:text-sm">
                     {isEnglish ? "Red Cross:" : "Crveni krst:"}
                   </span>
-                  <span className="font-mono font-semibold text-[#171A54] tabular-nums whitespace-nowrap">
+                  <span className="font-mono font-bold text-[#171A54] tabular-nums whitespace-nowrap">
                     205-32824-71
                   </span>
                 </div>
@@ -79,14 +79,16 @@ export function BaricSolidarityBanner() {
                       : "Kopiraj broj računa Crvenog krsta Srbije 205-32824-71"
                   }
                   aria-live="polite"
-                  className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 min-h-[36px] sm:min-h-[30px] text-xs font-medium text-[#171A54] bg-white border border-slate-300 hover:bg-slate-100 transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#171A54]"
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 min-h-[36px] sm:min-h-[32px] text-xs font-semibold transition-all duration-300 cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                    copied
+                      ? "bg-primary text-white border border-primary"
+                      : "bg-white text-[#171A54] border border-[#171A54]/15 hover:border-primary/50 hover:text-primary hover:bg-primary/5"
+                  }`}
                 >
                   {copied ? (
                     <>
-                      <Check className="w-3.5 h-3.5 text-emerald-700" aria-hidden="true" />
-                      <span className="text-emerald-700">
-                        {isEnglish ? "Copied" : "Kopirano"}
-                      </span>
+                      <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>{isEnglish ? "Copied" : "Kopirano"}</span>
                     </>
                   ) : (
                     <>
@@ -102,7 +104,7 @@ export function BaricSolidarityBanner() {
                   <span className="text-slate-500 text-xs sm:text-sm">SMS:</span>
                   <a
                     href="sms:2844"
-                    className="font-mono font-semibold text-[#171A54] hover:underline tabular-nums py-1"
+                    className="font-mono font-bold text-[#171A54] hover:text-primary transition-colors tabular-nums py-1"
                   >
                     2844
                   </a>
@@ -114,7 +116,7 @@ export function BaricSolidarityBanner() {
                   </span>
                   <a
                     href="tel:0800309309"
-                    className="font-mono font-semibold text-[#171A54] hover:underline tabular-nums py-1 whitespace-nowrap"
+                    className="font-mono font-bold text-[#171A54] hover:text-primary transition-colors tabular-nums py-1 whitespace-nowrap"
                   >
                     0800 309 309
                   </a>
@@ -122,25 +124,24 @@ export function BaricSolidarityBanner() {
               </div>
             </div>
 
-            <div className="pt-1">
+            <div className="pt-2">
               <Link
                 href={href}
-                className="group inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-lg bg-[#171A54] hover:bg-[#1F246E] text-white px-6 py-3.5 min-h-[48px] text-sm sm:text-[15px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#171A54] focus-visible:ring-offset-2"
+                className="group inline-flex w-full sm:w-auto items-center justify-center gap-3 rounded-full bg-[#171A54] hover:bg-primary text-white pl-7 pr-4 py-3 min-h-[50px] text-sm sm:text-[15px] font-semibold transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
               >
                 <span>
                   {isEnglish ? "Find out how you can help" : "Saznajte kako možete pomoći"}
                 </span>
-                <ArrowRight
-                  className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 shrink-0"
-                  aria-hidden="true"
-                />
+                <span className="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:translate-x-0.5">
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </span>
               </Link>
             </div>
           </div>
 
           {/* Real Orthodox Candlelight Photograph — Clean, Unobstructed */}
           <div className="lg:col-span-5">
-            <div className="overflow-hidden rounded-xl bg-slate-900 aspect-[16/10] sm:aspect-[4/3] border border-slate-200/80">
+            <div className="overflow-hidden rounded-2xl bg-[#0e1035] aspect-[16/10] sm:aspect-[4/3] border border-slate-200 shadow-md">
               <img
                 src="/assets/podrska-baric-editorial.webp"
                 alt={

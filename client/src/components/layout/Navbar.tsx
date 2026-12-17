@@ -152,9 +152,9 @@ export function Navbar() {
         {/* High-Visibility Dignified Solidarity Quick Link */}
         <Link
           href={l("/podrska-za-baric")}
-          className="relative z-10 inline-flex items-center gap-2 rounded-full bg-white hover:bg-amber-50 text-[#171A54] px-3.5 py-0.5 text-[11px] font-bold transition-colors whitespace-nowrap shadow-sm"
+          className="relative z-10 inline-flex items-center gap-2 rounded-full bg-white hover:bg-slate-50 text-[#171A54] hover:text-primary px-3.5 py-0.5 text-[11px] font-bold transition-colors whitespace-nowrap shadow-sm"
         >
-          <span className="w-1.5 h-1.5 rounded-full bg-[#B45309] shrink-0" aria-hidden="true" />
+          <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" aria-hidden="true" />
           <span className="xl:hidden">
             {isEnglish ? "Support for Barič" : "Podrška za Barič"}
           </span>
@@ -163,7 +163,7 @@ export function Navbar() {
               ? "Solidarity with Barič — Verified aid channels"
               : "Solidarnost sa Baričem — Zvanični kanali za pomoć"}
           </span>
-          <ChevronRight className="w-3 h-3 text-[#171A54] shrink-0" aria-hidden="true" />
+          <ChevronRight className="w-3 h-3 text-primary shrink-0" aria-hidden="true" />
         </Link>
 
         <div className="hidden md:flex items-center gap-3 relative z-10">

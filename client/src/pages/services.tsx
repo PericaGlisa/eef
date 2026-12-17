@@ -132,7 +132,7 @@ export default function Services() {
               width={1920}
               height={1080}
               onError={(e) => {
-                e.currentTarget.src = "https://images.unsplash.com/photo-1581094794329-c8112a89af12?q=80&w=2070&auto=format&fit=crop";
+                e.currentTarget.src = "/assets/hero-bg.jpg";
               }}
              />
           </motion.div>
@@ -168,12 +168,25 @@ export default function Services() {
             >
               {t("services.heroSubtitle")}
             </motion.p>
+
+            <div className="flex flex-wrap gap-4">
+              <Button size="lg" className="bg-primary hover:bg-primary/90 text-white font-bold px-8 h-14 text-lg rounded-full" asChild>
+                <Link href={l("/kontakt")}>
+                  {isEnglish ? "Schedule Consultation" : "Zakažite Konsultacije"} <ArrowRight className="ml-2 w-5 h-5" />
+                </Link>
+              </Button>
+              <Button size="lg" variant="outline" className="bg-transparent border-white/20 text-white hover:bg-white/10 hover:text-white hover:border-white/40 font-bold px-8 h-14 text-lg rounded-full backdrop-blur-sm transition-all" asChild>
+                <Link href={l("/reference")}>
+                  {isEnglish ? "View References" : "Pogledajte Reference"}
+                </Link>
+              </Button>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Stats Section */}
-      <section className="py-12 bg-slate-50">
+      <section className="py-12 bg-[#F5F7FA]">
         <div className="container mx-auto px-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
             {stats.map((stat, index) => (
@@ -197,7 +210,7 @@ export default function Services() {
       </section>
 
       {/* Main Services Grid */}
-      <section className="py-24 bg-slate-50 relative overflow-hidden">
+      <section className="py-24 bg-[#F5F7FA] relative overflow-hidden">
         <div className="absolute inset-0 bg-[url('/assets/grid-pattern.svg')] opacity-5" />
         <div className="container mx-auto px-6 mb-16 text-center relative z-10">
            <h2 className="text-3xl md:text-5xl font-bold text-[#171A54] mb-6">
@@ -229,7 +242,7 @@ export default function Services() {
                            alt={service.title} 
                            className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
                            onError={(e) => {
-                             e.currentTarget.src = "https://images.unsplash.com/photo-1581092160562-40aa08e78837?q=80&w=2070&auto=format&fit=crop";
+                             e.currentTarget.src = "/assets/hero-bg.jpg";
                            }}
                          />
                          <div className="absolute top-4 right-4 bg-white/90 backdrop-blur p-3 rounded-xl text-primary shadow-lg z-20 group-hover:scale-110 transition-transform">
@@ -354,7 +367,7 @@ export default function Services() {
                   </Link>
                 </Button>
                 
-                <Button size="lg" variant="outline" className="w-full sm:w-auto border-white/20 text-white hover:bg-white/10 hover:text-white hover:border-white/40 font-bold px-8 h-14 text-base rounded-full backdrop-blur-sm transition-all" asChild>
+                <Button size="lg" variant="outline" className="w-full sm:w-auto bg-transparent border-white/20 text-white hover:bg-white/10 hover:text-white hover:border-white/40 font-bold px-8 h-14 text-base rounded-full backdrop-blur-sm transition-all" asChild>
                   <a href="tel:+381113757287">
                     <Phone className="mr-2 w-4 h-4" />
                     +381 11 375 72 87
