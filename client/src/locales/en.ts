@@ -25,7 +25,7 @@ export const en = {
     viewCertificates: "View Certificates",
     allEquipment: "All equipment",
     oneClick: "in one click.",
-    stockText: "3,000+ items in stock. The widest range of refrigeration equipment and spare parts, available immediately with fast delivery.",
+    stockText: "5,000+ items in stock. The widest range of refrigeration equipment and spare parts, available immediately with fast delivery.",
     location: "Location",
     address: "Svetolika Nikacevica 11",
     city: "Belgrade, Serbia",

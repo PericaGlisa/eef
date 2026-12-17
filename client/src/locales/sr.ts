@@ -25,7 +25,7 @@ export const sr = {
     viewCertificates: "Pogledaj sertifikate",
     allEquipment: "Sva oprema",
     oneClick: "na jedan klik.",
-    stockText: "3.000+ artikala na lageru. Najširi asortiman rashladne opreme i rezervnih delova, dostupnih odmah uz brzu isporuku.",
+    stockText: "5000+ artikala na lageru. Najširi asortiman rashladne opreme i rezervnih delova, dostupnih odmah uz brzu isporuku.",
     location: "Lokacija",
     address: "Svetolika Nikačevića 11",
     city: "Beograd, Srbija",
