@@ -28,6 +28,7 @@ const GroqDiagnostic = lazy(() => import("@/pages/groq-diagnostic"));
 const PodrskaZaBaric = lazy(() => import("@/pages/podrska-za-baric"));
 
 const NewAIChat = lazy(() => import("@/components/chat/App"));
+const BrandSnowfall = lazy(() => import("@/components/ui/BrandSnowfall"));
 
 class ChatBoundary extends Component<{ children: ReactNode }, { hasError: boolean }> {
   constructor(props: { children: ReactNode }) {
@@ -188,6 +189,9 @@ function App() {
       <TooltipProvider>
         <LanguageProvider>
           <NoiseOverlay />
+          <Suspense fallback={null}>
+            <BrandSnowfall />
+          </Suspense>
           <SeoManager />
           <ChatBoundary>
             <Suspense fallback={null}>{showChat ? <NewAIChat /> : null}</Suspense>

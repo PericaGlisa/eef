@@ -29,12 +29,15 @@ import { useTranslation } from "@/lib/i18n";
 import { useLang } from "@/contexts/LanguageContext";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { getCounterpartPath } from "@/lib/route-map";
+import { isHolidayBreakNoticeActive, isHolidaySeasonActive } from "@/lib/holiday-season";
 
 export function Navbar() {
   const { t } = useTranslation();
   const { lang, isEnglish } = useLang();
   const [location, setLocation] = useLocation();
   const l = (srHref: string) => isEnglish ? getCounterpartPath(srHref, "en") : srHref;
+  const isHolidaySeason = isHolidaySeasonActive();
+  const isHolidayBreakNotice = isHolidayBreakNoticeActive();
 
   const [scrolled, setScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
@@ -186,7 +189,13 @@ export function Navbar() {
       >
         <div className="container mx-auto px-6 flex items-center justify-between">
           {/* Logo */}
-          <Link href={l("/")} className="flex items-center gap-3 group shrink-0">
+          <Link
+            href={l("/")}
+            className={cn(
+              "flex items-center gap-3 group shrink-0",
+              isHolidaySeason && "logo-frost-shimmer px-1.5 py-0.5 -mx-1.5 transition-[filter] duration-500 hover:drop-shadow-[0_0_12px_rgba(196,232,255,0.28)]"
+            )}
+          >
             <img 
               src="/assets/logo.png" 
               alt={isEnglish ? "Eko Elektrofrigo Logo - Industrial Refrigeration" : "Eko Elektrofrigo Logo - Industrijska rashlada"} 
@@ -529,6 +538,13 @@ export function Navbar() {
                           <div>
                             <p className="text-xs uppercase tracking-wider text-white/50 mb-1">{t("common.workingHours")}</p>
                             <p className="text-sm text-white">{t("common.monFri")}: 07:30 - 15:30</p>
+                            {isHolidayBreakNotice && (
+                              <p className="text-xs text-primary/90 mt-1.5 leading-snug">
+                                {isEnglish
+                                  ? "Holiday break: Dec 31 last day · Back Mon, Jan 11"
+                                  : "Praznična pauza: poslednji dan 31. dec · Povratak 11. jan"}
+                              </p>
+                            )}
                           </div>
                         </div>
                       </div>

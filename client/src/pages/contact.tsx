@@ -10,10 +10,12 @@ import { useState, useMemo } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { useTranslation } from "@/lib/i18n";
 import { useLang } from "@/contexts/LanguageContext";
+import { isHolidayBreakNoticeActive } from "@/lib/holiday-season";
 
 export default function Contact() {
   const { t } = useTranslation();
   const { isEnglish } = useLang();
+  const showHolidayHours = isHolidayBreakNoticeActive();
   const [selectedTopic, setSelectedTopic] = useState<string>("project");
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -167,7 +169,7 @@ export default function Contact() {
         <div className="container mx-auto px-6 relative z-10">
           
           {/* Direct Contact Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-20 -mt-32 relative z-20">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12 -mt-32 relative z-20">
             {contactCards.map((card, index) => (
               <motion.div
                 key={index}
@@ -187,6 +189,32 @@ export default function Contact() {
               </motion.div>
             ))}
           </div>
+
+          {showHolidayHours && (
+            <div className="mb-12 bg-white rounded-2xl border border-slate-200 px-6 py-4 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-2 md:gap-6">
+              <div className="flex items-center gap-3">
+                <Clock className="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
+                <span className="text-sm font-semibold text-[#171A54]">
+                  {isEnglish ? "Holiday hours" : "Praznično radno vreme"}
+                </span>
+              </div>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                {isEnglish ? (
+                  <>
+                    Last working day: <strong className="text-[#171A54] font-semibold">Thursday, Dec 31, 2026</strong>
+                    <span className="mx-2 text-slate-300">·</span>
+                    Back in office: <strong className="text-[#171A54] font-semibold">Monday, Jan 11, 2027</strong>
+                  </>
+                ) : (
+                  <>
+                    Poslednji radni dan: <strong className="text-[#171A54] font-semibold">četvrtak, 31. decembar 2026.</strong>
+                    <span className="mx-2 text-slate-300">·</span>
+                    Povratak na posao: <strong className="text-[#171A54] font-semibold">ponedeljak, 11. januar 2027.</strong>
+                  </>
+                )}
+              </p>
+            </div>
+          )}
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
             

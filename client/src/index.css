@@ -284,6 +284,39 @@
   75%, 100% { transform: scale(2.2); opacity: 0; }
 }
 
+/* Subtle seasonal glass sheen on logo hover */
+.logo-frost-shimmer {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.75rem;
+}
+
+.logo-frost-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    112deg,
+    transparent 24%,
+    rgba(220, 240, 255, 0.16) 48%,
+    rgba(255, 255, 255, 0.24) 52%,
+    transparent 74%
+  );
+  transform: translateX(-135%);
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.logo-frost-shimmer:hover::after {
+  transform: translateX(135%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-frost-shimmer::after {
+    display: none;
+  }
+}
+
 /* Custom Scrollbar - Matching Site Branding (TopBar Green) */
 .custom-scrollbar::-webkit-scrollbar {
   width: 6px !important;

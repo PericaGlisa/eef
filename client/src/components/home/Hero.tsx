@@ -3,12 +3,13 @@ import { motion, useScroll, useTransform, AnimatePresence, useReducedMotion } fr
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Magnetic } from "@/components/ui/magnetic";
-import { ArrowRight, Cpu, Snowflake, Wind, Settings, Zap } from "lucide-react";
+import { ArrowRight, Cpu, Wind, Settings, Zap } from "lucide-react";
+import { LogoSnowflake } from "@/components/ui/LogoSnowflake";
 import { useTranslation } from "@/lib/i18n";
 import { getCounterpartPath } from "@/lib/route-map";
 import { useLang } from "@/contexts/LanguageContext";
 
-const FloatingIcon = ({ icon: Icon, initialX, initialY, delay }: any) => (
+const FloatingIcon = ({ icon: Icon, initialX, initialY, delay, isBrandSnowflake }: any) => (
   <motion.div
     initial={{ opacity: 0, x: initialX, y: initialY }}
     animate={{ 
@@ -24,7 +25,11 @@ const FloatingIcon = ({ icon: Icon, initialX, initialY, delay }: any) => (
     }}
     className="absolute text-primary/20 pointer-events-none z-10"
   >
-    <Icon size={64} strokeWidth={1} />
+    {isBrandSnowflake ? (
+      <Icon className="w-16 h-16" aria-hidden="true" />
+    ) : (
+      <Icon size={64} strokeWidth={1} />
+    )}
   </motion.div>
 );
 
@@ -157,7 +162,7 @@ export function Hero() {
       {/* Floating Technical Icons - Hidden on mobile for better performance */}
       {!reduceMotion && (
       <div className="hidden md:block absolute inset-0 overflow-hidden pointer-events-none">
-          <FloatingIcon icon={Snowflake} initialX="10%" initialY="20%" delay={0} />
+          <FloatingIcon icon={LogoSnowflake} initialX="10%" initialY="20%" delay={0} isBrandSnowflake />
           <FloatingIcon icon={Cpu} initialX="85%" initialY="15%" delay={2} />
           <FloatingIcon icon={Wind} initialX="75%" initialY="65%" delay={1} />
           <FloatingIcon icon={Settings} initialX="15%" initialY="70%" delay={3} />
