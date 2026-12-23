@@ -6,6 +6,24 @@
 [functions]
   node_bundler = "esbuild"
 
+# Sajt se servira i na Netlify poddomenu, pa bi isti sadržaj stajao na dve
+# adrese odjednom. Prinudno 301 na eef.rs: poddomen prestaje da servira
+# sadržaj, a težina linkova ide na pravi domen. Mora PRE ostalih pravila —
+# prvo pravilo koje se poklopi pobeđuje, a na dnu stoji hvatač /* za SPA.
+# Pregledi objave (deploy-preview-12--eef-new.netlify.app) se ne poklapaju
+# sa ovim pravilom i nastavljaju da rade; njih Netlify sam drži van pretrage.
+[[redirects]]
+  from = "https://eef-new.netlify.app/*"
+  to = "https://eef.rs/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://eef-new.netlify.app/*"
+  to = "https://eef.rs/:splat"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/api/chat"
   to = "/.netlify/functions/chat"
