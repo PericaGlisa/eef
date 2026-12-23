@@ -1,218 +1,650 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://eef.rs</loc>
-    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs" />
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://eef.rs/o-nama</loc>
-    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/o-nama" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/o-nama" />
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://eef.rs/kontakt</loc>
-    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/kontakt" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/kontakt" />
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://eef.rs/usluge</loc>
-    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/usluge" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/services" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/usluge" />
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://eef.rs/eko-rashlada</loc>
-    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/eko-rashlada" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/eco-cooling" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/eko-rashlada" />
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://eef.rs/partneri</loc>
-    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/partneri" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/partners" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/partneri" />
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://eef.rs/dokumentacija</loc>
-    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/dokumentacija" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/documentation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/dokumentacija" />
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://eef.rs/dokumentacija/sertifikati</loc>
-    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/dokumentacija/sertifikati" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/documentation/certificates" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/dokumentacija/sertifikati" />
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://eef.rs/dokumentacija/diplome</loc>
-    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/dokumentacija/diplome" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/documentation/diplomas" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/dokumentacija/diplome" />
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://eef.rs/reference</loc>
-    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/reference" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/references" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/reference" />
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://eef.rs/reference/agrounija</loc>
-    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/reference/agrounija" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/references/agrounija" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/reference/agrounija" />
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://eef.rs/vesti</loc>
-    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/vesti" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/news" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/vesti" />
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://eef.rs/politika-privatnosti</loc>
-    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/politika-privatnosti" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/politika-privatnosti" />
+    <lastmod>2026-12-23</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://eef.rs/uslovi-koriscenja</loc>
-    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/uslovi-koriscenja" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/terms" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/uslovi-koriscenja" />
+    <lastmod>2026-12-23</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://eef.rs/podrska-za-baric</loc>
-    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/podrska-za-baric" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/support-for-baric" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/podrska-za-baric" />
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://eef.rs/usluge/inzenjering</loc>
-    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/usluge/inzenjering" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/services/engineering" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/usluge/inzenjering" />
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://eef.rs/usluge/izvodjenje</loc>
-    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/usluge/izvodjenje" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/services/execution" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/usluge/izvodjenje" />
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://eef.rs/usluge/servis</loc>
-    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/usluge/servis" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/services/maintenance" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/usluge/servis" />
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://eef.rs/usluge/energetska-revizija</loc>
-    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/usluge/energetska-revizija" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/services/energy-audit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/usluge/energetska-revizija" />
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://eef.rs/usluge/konsalting</loc>
-    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/usluge/konsalting" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/services/consulting" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/usluge/konsalting" />
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://eef.rs/usluge/sigurnost</loc>
-    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/usluge/sigurnost" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/services/safety" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/usluge/sigurnost" />
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://eef.rs/eko-rashlada/rashladne-komore</loc>
-    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/eko-rashlada/rashladne-komore" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/eco-cooling/cold-rooms" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/eko-rashlada/rashladne-komore" />
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://eef.rs/eko-rashlada/tuneli-za-smrzavanje</loc>
-    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/eko-rashlada/tuneli-za-smrzavanje" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/eco-cooling/freezing-tunnels" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/eko-rashlada/tuneli-za-smrzavanje" />
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://eef.rs/eko-rashlada/ulo-komore</loc>
-    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/eko-rashlada/ulo-komore" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/eco-cooling/ulo-rooms" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/eko-rashlada/ulo-komore" />
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://eef.rs/eko-rashlada/rashladni-agregati</loc>
-    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/eko-rashlada/rashladni-agregati" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/eco-cooling/cooling-units" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/eko-rashlada/rashladni-agregati" />
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://eef.rs/eko-rashlada/cileri</loc>
-    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/eko-rashlada/cileri" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/eco-cooling/chillers" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/eko-rashlada/cileri" />
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://eef.rs/eko-rashlada/elektro-ormani</loc>
-    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/eko-rashlada/elektro-ormani" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/eco-cooling/electrical-cabinets" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/eko-rashlada/elektro-ormani" />
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://eef.rs/eko-rashlada/termoizolacija</loc>
-    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/eko-rashlada/termoizolacija" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/eco-cooling/thermal-insulation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/eko-rashlada/termoizolacija" />
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://eef.rs/vesti/svecana-sednica-masinskog-fakulteta</loc>
-    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/vesti/svecana-sednica-masinskog-fakulteta" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/news/ceremonial-session-council-faculty-mechanical-engineering" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/vesti/svecana-sednica-masinskog-fakulteta" />
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://eef.rs/vesti/zavrseni-radovi-zitostok-velika-plana</loc>
-    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/vesti/zavrseni-radovi-zitostok-velika-plana" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/news/completed-works-zitostok-velika-plana" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/vesti/zavrseni-radovi-zitostok-velika-plana" />
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://eef.rs/vesti/modifikacija-masine-sortiranje-tresnja-delta-agrar-zajecar</loc>
-    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/vesti/modifikacija-masine-sortiranje-tresnja-delta-agrar-zajecar" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/news/modification-cherry-sorting-machine-delta-agrar-zajecar" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/vesti/modifikacija-masine-sortiranje-tresnja-delta-agrar-zajecar" />
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://eef.rs/vesti/minusna-komora-arhiv-rgz-zemun</loc>
-    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/vesti/minusna-komora-arhiv-rgz-zemun" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/news/negative-temperature-room-archive-rgz-zemun" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/vesti/minusna-komora-arhiv-rgz-zemun" />
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://eef.rs/vesti/maf-roda-agrobotic-poljoprivredni-sajam-novi-sad</loc>
-    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/vesti/maf-roda-agrobotic-poljoprivredni-sajam-novi-sad" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/news/maf-roda-agrobotic-agricultural-fair-novi-sad" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/vesti/maf-roda-agrobotic-poljoprivredni-sajam-novi-sad" />
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://eef.rs/vesti/ralu-logistika-srbija-minusna-komora</loc>
-    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/vesti/ralu-logistika-srbija-minusna-komora" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/news/ralu-logistika-srbija-negative-temperature-room" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/vesti/ralu-logistika-srbija-minusna-komora" />
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://eef.rs/vesti/danfoss-eer-summit-industrijsko-hladjenje-2022</loc>
-    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/vesti/danfoss-eer-summit-industrijsko-hladjenje-2022" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/news/danfoss-eer-summit-industrial-refrigeration-2022" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/vesti/danfoss-eer-summit-industrijsko-hladjenje-2022" />
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://eef.rs/vesti/sirogojno-company-isporuka-opreme-bajina-basta</loc>
-    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/vesti/sirogojno-company-isporuka-opreme-bajina-basta" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/news/sirogojno-company-equipment-delivery-bajina-basta" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/vesti/sirogojno-company-isporuka-opreme-bajina-basta" />
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://eef.rs/en</loc>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs" />
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://eef.rs/en/about</loc>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/o-nama" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/o-nama" />
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://eef.rs/en/contact</loc>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/kontakt" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/kontakt" />
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://eef.rs/en/services</loc>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/usluge" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/services" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/usluge" />
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://eef.rs/en/eco-cooling</loc>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/eko-rashlada" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/eco-cooling" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/eko-rashlada" />
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://eef.rs/en/partners</loc>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/partneri" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/partners" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/partneri" />
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://eef.rs/en/documentation</loc>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/dokumentacija" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/documentation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/dokumentacija" />
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://eef.rs/en/documentation/certificates</loc>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/dokumentacija/sertifikati" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/documentation/certificates" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/dokumentacija/sertifikati" />
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://eef.rs/en/documentation/diplomas</loc>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/dokumentacija/diplome" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/documentation/diplomas" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/dokumentacija/diplome" />
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://eef.rs/en/references</loc>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/reference" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/references" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/reference" />
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://eef.rs/en/references/agrounija</loc>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/reference/agrounija" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/references/agrounija" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/reference/agrounija" />
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://eef.rs/en/news</loc>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/vesti" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/news" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/vesti" />
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://eef.rs/en/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/politika-privatnosti" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/politika-privatnosti" />
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://eef.rs/en/terms</loc>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/uslovi-koriscenja" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/terms" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/uslovi-koriscenja" />
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://eef.rs/en/support-for-baric</loc>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/podrska-za-baric" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/support-for-baric" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/podrska-za-baric" />
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://eef.rs/en/services/engineering</loc>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/usluge/inzenjering" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/services/engineering" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/usluge/inzenjering" />
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://eef.rs/en/services/execution</loc>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/usluge/izvodjenje" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/services/execution" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/usluge/izvodjenje" />
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://eef.rs/en/services/maintenance</loc>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/usluge/servis" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/services/maintenance" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/usluge/servis" />
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://eef.rs/en/services/energy-audit</loc>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/usluge/energetska-revizija" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/services/energy-audit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/usluge/energetska-revizija" />
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://eef.rs/en/services/consulting</loc>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/usluge/konsalting" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/services/consulting" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/usluge/konsalting" />
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://eef.rs/en/services/safety</loc>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/usluge/sigurnost" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/services/safety" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/usluge/sigurnost" />
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://eef.rs/en/eco-cooling/cold-rooms</loc>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/eko-rashlada/rashladne-komore" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/eco-cooling/cold-rooms" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/eko-rashlada/rashladne-komore" />
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://eef.rs/en/eco-cooling/freezing-tunnels</loc>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/eko-rashlada/tuneli-za-smrzavanje" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/eco-cooling/freezing-tunnels" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/eko-rashlada/tuneli-za-smrzavanje" />
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://eef.rs/en/eco-cooling/ulo-rooms</loc>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/eko-rashlada/ulo-komore" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/eco-cooling/ulo-rooms" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/eko-rashlada/ulo-komore" />
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://eef.rs/en/eco-cooling/cooling-units</loc>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/eko-rashlada/rashladni-agregati" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/eco-cooling/cooling-units" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/eko-rashlada/rashladni-agregati" />
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://eef.rs/en/eco-cooling/chillers</loc>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/eko-rashlada/cileri" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/eco-cooling/chillers" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/eko-rashlada/cileri" />
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://eef.rs/en/eco-cooling/electrical-cabinets</loc>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/eko-rashlada/elektro-ormani" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/eco-cooling/electrical-cabinets" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/eko-rashlada/elektro-ormani" />
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://eef.rs/en/eco-cooling/thermal-insulation</loc>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/eko-rashlada/termoizolacija" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/eco-cooling/thermal-insulation" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/eko-rashlada/termoizolacija" />
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://eef.rs/en/news/ceremonial-session-council-faculty-mechanical-engineering</loc>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/vesti/svecana-sednica-masinskog-fakulteta" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/news/ceremonial-session-council-faculty-mechanical-engineering" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/vesti/svecana-sednica-masinskog-fakulteta" />
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://eef.rs/en/news/completed-works-zitostok-velika-plana</loc>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/vesti/zavrseni-radovi-zitostok-velika-plana" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/news/completed-works-zitostok-velika-plana" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/vesti/zavrseni-radovi-zitostok-velika-plana" />
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://eef.rs/en/news/modification-cherry-sorting-machine-delta-agrar-zajecar</loc>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/vesti/modifikacija-masine-sortiranje-tresnja-delta-agrar-zajecar" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/news/modification-cherry-sorting-machine-delta-agrar-zajecar" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/vesti/modifikacija-masine-sortiranje-tresnja-delta-agrar-zajecar" />
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://eef.rs/en/news/negative-temperature-room-archive-rgz-zemun</loc>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/vesti/minusna-komora-arhiv-rgz-zemun" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/news/negative-temperature-room-archive-rgz-zemun" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/vesti/minusna-komora-arhiv-rgz-zemun" />
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://eef.rs/en/news/maf-roda-agrobotic-agricultural-fair-novi-sad</loc>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/vesti/maf-roda-agrobotic-poljoprivredni-sajam-novi-sad" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/news/maf-roda-agrobotic-agricultural-fair-novi-sad" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/vesti/maf-roda-agrobotic-poljoprivredni-sajam-novi-sad" />
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://eef.rs/en/news/ralu-logistika-srbija-negative-temperature-room</loc>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/vesti/ralu-logistika-srbija-minusna-komora" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/news/ralu-logistika-srbija-negative-temperature-room" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/vesti/ralu-logistika-srbija-minusna-komora" />
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://eef.rs/en/news/danfoss-eer-summit-industrial-refrigeration-2022</loc>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/vesti/danfoss-eer-summit-industrijsko-hladjenje-2022" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/news/danfoss-eer-summit-industrial-refrigeration-2022" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/vesti/danfoss-eer-summit-industrijsko-hladjenje-2022" />
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://eef.rs/en/news/sirogojno-company-equipment-delivery-bajina-basta</loc>
+    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="https://eef.rs/vesti/sirogojno-company-isporuka-opreme-bajina-basta" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://eef.rs/en/news/sirogojno-company-equipment-delivery-bajina-basta" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://eef.rs/vesti/sirogojno-company-isporuka-opreme-bajina-basta" />
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

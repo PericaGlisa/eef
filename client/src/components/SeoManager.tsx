@@ -4,7 +4,7 @@ import { getNewsItems } from "@/data/news";
 import { getServicesContent } from "@/data/services-content";
 import { getSolutionsData } from "@/data/solutions";
 import { getNewsSeoDetails, getServiceSeoDetails, getSolutionSeoDetails } from "@/data/seo-enhancements";
-import { srToEn, enToSr } from "@/lib/route-map";
+import { enToSr, getAlternatePaths, isEnglishPath } from "@/lib/route-map";
 
 export const SITE_URL = "https://eef.rs";
 export const SITE_NAME = "Eko Elektrofrigo";
@@ -694,16 +694,18 @@ function getOrganizationJsonLd() {
   };
 }
 
-function getWebSiteJsonLd() {
+function getWebSiteJsonLd(isEnglish = false) {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: SITE_NAME,
-    url: SITE_URL,
-    inLanguage: "sr-Latn-RS",
+    url: isEnglish ? `${SITE_URL}/en` : SITE_URL,
+    inLanguage: isEnglish ? "en" : "sr-Latn-RS",
     potentialAction: {
       "@type": "SearchAction",
-      target: `${SITE_URL}/vesti?q={search_term_string}`,
+      target: isEnglish
+        ? `${SITE_URL}/en/news?q={search_term_string}`
+        : `${SITE_URL}/vesti?q={search_term_string}`,
       "query-input": "required name=search_term_string",
     },
   };
@@ -722,8 +724,8 @@ function upsertOrganizationJsonLd() {
   tag.textContent = JSON.stringify(data);
 }
 
-function upsertWebsiteJsonLd() {
-  const data = getWebSiteJsonLd();
+function upsertWebsiteJsonLd(isEnglish: boolean) {
+  const data = getWebSiteJsonLd(isEnglish);
   let tag = document.head.querySelector<HTMLScriptElement>('script[data-seo="website-jsonld"]');
   if (!tag) {
     tag = document.createElement("script");
@@ -746,9 +748,7 @@ function upsertPageJsonLd(data: unknown[]) {
 }
 
 function upsertAlternateLinks(pathname: string) {
-  const isEnglish = pathname.startsWith("/en");
-  const srPath = isEnglish ? (enToSr[pathname] || pathname.replace(/^\/en/, "") || "/") : pathname;
-  const enPath = isEnglish ? pathname : (srToEn[pathname] || `/en${pathname === "/" ? "" : pathname}`);
+  const { srPath, enPath } = getAlternatePaths(pathname);
 
   const alternates = [
     { hreflang: "sr-Latn-RS", href: `${SITE_URL}${srPath === "/" ? "" : srPath}` },
@@ -784,7 +784,7 @@ export function buildPageSchemas(meta: SeoMeta, canonicalUrl: string, pageImage:
     schemas.push({
       "@context": "https://schema.org",
       "@type": "Article",
-      headline: meta.title.replace(" | Vesti | Eko Elektrofrigo", ""),
+      headline: meta.title.replace(/\s*\|\s*(Vesti|News)\s*\|\s*Eko Elektrofrigo$/, ""),
       description: meta.description,
       image: [pageImage],
       mainEntityOfPage: canonicalUrl,
@@ -841,8 +841,8 @@ export function buildPageSchemas(meta: SeoMeta, canonicalUrl: string, pageImage:
   return schemas;
 }
 
-export function getGlobalSchemas() {
-  return [getOrganizationJsonLd(), getWebSiteJsonLd()];
+export function getGlobalSchemas(isEnglish = false) {
+  return [getOrganizationJsonLd(), getWebSiteJsonLd(isEnglish)];
 }
 
 export function SeoManager() {
@@ -850,13 +850,14 @@ export function SeoManager() {
   const meta = useMemo(() => getSeoMeta(pathname), [pathname]);
 
   useEffect(() => {
-    const isEnglish = pathname.startsWith("/en");
+    const isEnglish = isEnglishPath(normalizePathname(pathname));
     const canonicalUrl = `${SITE_URL}${meta.canonicalPath === "/" ? "" : meta.canonicalPath}`;
     const pageImage = toAbsoluteUrl(meta.image);
     const ogType = meta.kind === "article" ? "article" : "website";
     const imageType = getImageMimeType(pageImage);
-    const imageAlt = `${meta.title} | ${SITE_NAME}`;
+    const imageAlt = meta.title.includes(SITE_NAME) ? meta.title : `${meta.title} | ${SITE_NAME}`;
 
+    document.documentElement.lang = isEnglish ? "en" : "sr";
     document.title = meta.title;
     upsertMetaByName("description", meta.description);
     upsertMetaByName("robots", "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1");
@@ -867,6 +868,7 @@ export function SeoManager() {
     upsertMetaByProperty("og:url", canonicalUrl);
     upsertMetaByProperty("og:site_name", SITE_NAME);
     upsertMetaByProperty("og:locale", isEnglish ? "en_US" : "sr_RS");
+    upsertMetaByProperty("og:locale:alternate", isEnglish ? "sr_RS" : "en_US");
     upsertMetaByProperty("og:image", pageImage);
     upsertMetaByProperty("og:image:secure_url", pageImage);
     upsertMetaByProperty("og:image:type", imageType);
@@ -894,10 +896,10 @@ export function SeoManager() {
     upsertCanonical(canonicalUrl);
     upsertAlternateLinks(meta.canonicalPath);
     upsertOrganizationJsonLd();
-    upsertWebsiteJsonLd();
+    upsertWebsiteJsonLd(isEnglish);
 
     upsertPageJsonLd(buildPageSchemas(meta, canonicalUrl, pageImage));
-  }, [meta]);
+  }, [meta, pathname]);
 
   return null;
 }

@@ -1,10 +1,10 @@
 /**
  * Bidirectional route mapping between Serbian (default) and English URLs.
- * Serbian routes have no prefix, English routes have /en/ prefix.
+ * Serbian routes have no prefix, English routes have /en prefix.
  */
 
 export const srToEn: Record<string, string> = {
-  "/": "/en/",
+  "/": "/en",
   "/o-nama": "/en/about",
   "/kontakt": "/en/contact",
   "/usluge": "/en/services",
@@ -29,6 +29,14 @@ export const srToEn: Record<string, string> = {
   "/reference": "/en/references",
   "/reference/agrounija": "/en/references/agrounija",
   "/vesti": "/en/news",
+  "/vesti/svecana-sednica-masinskog-fakulteta": "/en/news/ceremonial-session-council-faculty-mechanical-engineering",
+  "/vesti/zavrseni-radovi-zitostok-velika-plana": "/en/news/completed-works-zitostok-velika-plana",
+  "/vesti/modifikacija-masine-sortiranje-tresnja-delta-agrar-zajecar": "/en/news/modification-cherry-sorting-machine-delta-agrar-zajecar",
+  "/vesti/minusna-komora-arhiv-rgz-zemun": "/en/news/negative-temperature-room-archive-rgz-zemun",
+  "/vesti/maf-roda-agrobotic-poljoprivredni-sajam-novi-sad": "/en/news/maf-roda-agrobotic-agricultural-fair-novi-sad",
+  "/vesti/ralu-logistika-srbija-minusna-komora": "/en/news/ralu-logistika-srbija-negative-temperature-room",
+  "/vesti/danfoss-eer-summit-industrijsko-hladjenje-2022": "/en/news/danfoss-eer-summit-industrial-refrigeration-2022",
+  "/vesti/sirogojno-company-isporuka-opreme-bajina-basta": "/en/news/sirogojno-company-equipment-delivery-bajina-basta",
   "/politika-privatnosti": "/en/privacy",
   "/uslovi-koriscenja": "/en/terms",
   "/podrska-za-baric": "/en/support-for-baric",
@@ -43,12 +51,11 @@ export const enToSr: Record<string, string> = Object.fromEntries(
  * Get the counterpart URL for a given path and target language.
  */
 export function getCounterpartPath(path: string, targetLang: "sr" | "en"): string {
-  const normalized = path.replace(/\/$/, "") || "/";
+  const normalized = path.replace(/\/+$/, "") || "/";
 
   if (targetLang === "en") {
-    // If already English, return as-is
-    if (path.startsWith("/en/")) return path;
-    
+    if (normalized === "/en" || normalized.startsWith("/en/")) return normalized;
+
     // Check for exact match first
     if (srToEn[normalized]) return srToEn[normalized];
 
@@ -63,9 +70,7 @@ export function getCounterpartPath(path: string, targetLang: "sr" | "en"): strin
   }
 
   // targetLang === "sr"
-  if (path.startsWith("/en")) {
-    const withoutPrefix = normalized.replace(/^\/en/, "") || "/";
-    
+  if (normalized === "/en" || normalized.startsWith("/en/")) {
     // Check for exact match first
     if (enToSr[normalized]) return enToSr[normalized];
 
@@ -76,9 +81,26 @@ export function getCounterpartPath(path: string, targetLang: "sr" | "en"): strin
       }
     }
 
-    return withoutPrefix;
+    return normalized.replace(/^\/en/, "") || "/";
   }
-  return path;
+  return normalized;
+}
+
+/**
+ * Return both canonical language paths ({ srPath, enPath }) for any route.
+ */
+export function getAlternatePaths(path: string): { srPath: string; enPath: string } {
+  const normalized = path.replace(/\/+$/, "") || "/";
+  if (isEnglishPath(normalized)) {
+    return {
+      srPath: getCounterpartPath(normalized, "sr"),
+      enPath: normalized,
+    };
+  }
+  return {
+    srPath: normalized,
+    enPath: getCounterpartPath(normalized, "en"),
+  };
 }
 
 /**
@@ -96,5 +118,5 @@ export function stripEnPrefix(path: string): string {
  * Check if a path is an English route.
  */
 export function isEnglishPath(path: string): boolean {
-  return path.startsWith("/en");
+  return path === "/en" || path.startsWith("/en/");
 }

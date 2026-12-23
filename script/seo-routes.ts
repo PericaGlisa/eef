@@ -1,6 +1,7 @@
-import { newsItems } from "../client/src/data/news";
+import { getNewsItems } from "../client/src/data/news";
 import { servicesContent } from "../client/src/data/services-content";
 import { solutionsData } from "../client/src/data/solutions";
+import { getCounterpartPath } from "../client/src/lib/route-map";
 
 export type SeoRouteEntry = {
   loc: string;
@@ -13,7 +14,7 @@ export type SeoImageEntry = {
   images: string[];
 };
 
-const staticEntries: SeoRouteEntry[] = [
+const staticEntriesSr: SeoRouteEntry[] = [
   { loc: "/", changefreq: "weekly", priority: "1.0" },
   { loc: "/o-nama", changefreq: "monthly", priority: "0.8" },
   { loc: "/kontakt", changefreq: "monthly", priority: "0.8" },
@@ -31,27 +32,42 @@ const staticEntries: SeoRouteEntry[] = [
   { loc: "/podrska-za-baric", changefreq: "weekly", priority: "0.8" },
 ];
 
-export function getSeoRouteEntries() {
-  const dynamicServices = servicesContent.map((item) => ({
+export function getSeoRouteEntries(): SeoRouteEntry[] {
+  const newsSr = getNewsItems(false);
+
+  const dynamicServicesSr: SeoRouteEntry[] = servicesContent.map((item) => ({
     loc: `/usluge/${item.id}`,
-    changefreq: "monthly" as const,
+    changefreq: "monthly",
     priority: "0.8",
   }));
 
-  const dynamicSolutions = solutionsData.map((item) => ({
+  const dynamicSolutionsSr: SeoRouteEntry[] = solutionsData.map((item) => ({
     loc: `/eko-rashlada/${item.id}`,
-    changefreq: "monthly" as const,
+    changefreq: "monthly",
     priority: "0.8",
   }));
 
-  const dynamicNews = newsItems.map((item) => ({
+  const dynamicNewsSr: SeoRouteEntry[] = newsSr.map((item) => ({
     loc: `/vesti/${item.slug}`,
-    changefreq: "monthly" as const,
+    changefreq: "monthly",
     priority: "0.6",
   }));
 
+  const allSrEntries = [
+    ...staticEntriesSr,
+    ...dynamicServicesSr,
+    ...dynamicSolutionsSr,
+    ...dynamicNewsSr,
+  ];
+
+  // Mirror every Serbian canonical route to its English counterpart
+  const allEnEntries: SeoRouteEntry[] = allSrEntries.map((entry) => ({
+    ...entry,
+    loc: getCounterpartPath(entry.loc, "en"),
+  }));
+
   const seen = new Set<string>();
-  return [...staticEntries, ...dynamicServices, ...dynamicSolutions, ...dynamicNews].filter((entry) => {
+  return [...allSrEntries, ...allEnEntries].filter((entry) => {
     if (seen.has(entry.loc)) return false;
     seen.add(entry.loc);
     return true;
@@ -63,32 +79,45 @@ export function getCanonicalRoutes() {
 }
 
 export function getSeoImageEntries(): SeoImageEntry[] {
-  const staticImages: SeoImageEntry[] = [
+  const newsSr = getNewsItems(false);
+
+  const staticImagesSr: SeoImageEntry[] = [
     { loc: "/", images: ["/assets/hero-slide-1.webp", "/opengraph.jpg"] },
     { loc: "/o-nama", images: ["/assets/hero-bg.jpg"] },
     { loc: "/usluge", images: servicesContent[0]?.image ? [servicesContent[0].image] : [] },
     { loc: "/eko-rashlada", images: solutionsData[0]?.image ? [solutionsData[0].image] : [] },
     { loc: "/reference", images: ["/assets/projects/agrounija/gallery-1.webp"] },
     { loc: "/reference/agrounija", images: ["/assets/projects/agrounija/gallery-1.webp", "/assets/projects/agrounija/logo.png"] },
-    { loc: "/vesti", images: newsItems[0]?.image ? [newsItems[0].image] : [] },
+    { loc: "/vesti", images: newsSr[0]?.image ? [newsSr[0].image] : [] },
     { loc: "/podrska-za-baric", images: ["/assets/podrska-baric-editorial.webp", "/og-podrska-za-baric.jpg"] },
   ];
 
-  const serviceImages: SeoImageEntry[] = servicesContent.map((item) => ({
+  const serviceImagesSr: SeoImageEntry[] = servicesContent.map((item) => ({
     loc: `/usluge/${item.id}`,
     images: item.image ? [item.image] : [],
   }));
-  const solutionImages: SeoImageEntry[] = solutionsData.map((item) => ({
+  const solutionImagesSr: SeoImageEntry[] = solutionsData.map((item) => ({
     loc: `/eko-rashlada/${item.id}`,
     images: item.image ? [item.image] : [],
   }));
-  const newsImages: SeoImageEntry[] = newsItems.map((item) => ({
+  const newsImagesSr: SeoImageEntry[] = newsSr.map((item) => ({
     loc: `/vesti/${item.slug}`,
     images: item.image ? [item.image] : [],
   }));
 
+  const srImages = [
+    ...staticImagesSr,
+    ...serviceImagesSr,
+    ...solutionImagesSr,
+    ...newsImagesSr,
+  ];
+  const enImages: SeoImageEntry[] = srImages.map((entry) => ({
+    loc: getCounterpartPath(entry.loc, "en"),
+    images: entry.images,
+  }));
+
   const map = new Map<string, Set<string>>();
-  [...staticImages, ...serviceImages, ...solutionImages, ...newsImages].forEach((entry) => {
+  [...srImages, ...enImages].forEach((entry) => {
     if (!map.has(entry.loc)) map.set(entry.loc, new Set());
     entry.images.filter(Boolean).forEach((image) => map.get(entry.loc)?.add(image));
   });

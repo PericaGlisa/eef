@@ -46,8 +46,15 @@ function detectLangFromBrowser(): Lang {
   return "sr";
 }
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
+export function LanguageProvider({
+  children,
+  initialLang,
+}: {
+  children: ReactNode;
+  initialLang?: Lang;
+}) {
   const [lang, setLangState] = useState<Lang>(() => {
+    if (initialLang) return initialLang;
     return detectLangFromPath() || detectLangFromStorage() || detectLangFromBrowser();
   });
 

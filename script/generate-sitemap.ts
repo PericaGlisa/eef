@@ -1,6 +1,7 @@
 import { mkdir, writeFile } from "fs/promises";
 import path from "path";
 import { getSeoRouteEntries } from "./seo-routes";
+import { getAlternatePaths } from "../client/src/lib/route-map";
 
 type Entry = {
   loc: string;
@@ -19,14 +20,24 @@ function xmlEscape(value: string) {
     .replaceAll("'", "&apos;");
 }
 
+function toAbsoluteUrl(route: string) {
+  return `${SITE_URL}${route === "/" ? "" : route}`;
+}
+
 function toXml(entries: Entry[]) {
   const today = new Date().toISOString().slice(0, 10);
   const body = entries
     .map((entry) => {
-      const absoluteUrl = `${SITE_URL}${entry.loc === "/" ? "" : entry.loc}`;
+      const absoluteUrl = toAbsoluteUrl(entry.loc);
+      const { srPath, enPath } = getAlternatePaths(entry.loc);
+      const srUrl = toAbsoluteUrl(srPath);
+      const enUrl = toAbsoluteUrl(enPath);
       return [
         "  <url>",
         `    <loc>${xmlEscape(absoluteUrl)}</loc>`,
+        `    <xhtml:link rel="alternate" hreflang="sr-Latn-RS" href="${xmlEscape(srUrl)}" />`,
+        `    <xhtml:link rel="alternate" hreflang="en" href="${xmlEscape(enUrl)}" />`,
+        `    <xhtml:link rel="alternate" hreflang="x-default" href="${xmlEscape(srUrl)}" />`,
         `    <lastmod>${today}</lastmod>`,
         `    <changefreq>${entry.changefreq}</changefreq>`,
         `    <priority>${entry.priority}</priority>`,
@@ -35,7 +46,7 @@ function toXml(entries: Entry[]) {
     })
     .join("\n");
 
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${body}\n</urlset>\n`;
 }
 
 export async function generateSitemap() {

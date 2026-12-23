@@ -12,27 +12,47 @@ import {
   buildPageSchemas,
   getGlobalSchemas,
 } from "../client/src/components/SeoManager";
+import { getAlternatePaths, isEnglishPath } from "../client/src/lib/route-map";
 import { getCanonicalRoutes } from "./seo-routes";
+
+function escapeHtmlAttr(value: string) {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
+}
+
+function escapeHtmlText(value: string) {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
+}
 
 function buildCanonicalUrl(route: string) {
   return `${SITE_URL}${route === "/" ? "" : route}`;
 }
 
 function buildHreflangTags(route: string) {
-  const canonical = buildCanonicalUrl(route);
+  const { srPath, enPath } = getAlternatePaths(route);
+  const srUrl = buildCanonicalUrl(srPath);
+  const enUrl = buildCanonicalUrl(enPath);
   return [
-    `<link rel="alternate" hreflang="sr-Latn-RS" href="${canonical}" data-seo="hreflang">`,
-    `<link rel="alternate" hreflang="x-default" href="${canonical}" data-seo="hreflang">`,
+    `<link rel="alternate" hreflang="sr-Latn-RS" href="${srUrl}" data-seo="hreflang">`,
+    `<link rel="alternate" hreflang="en" href="${enUrl}" data-seo="hreflang">`,
+    `<link rel="alternate" hreflang="x-default" href="${srUrl}" data-seo="hreflang">`,
   ].join("");
 }
 
 function replaceOrInsert(source: string, pattern: RegExp, value: string, fallback = "") {
   if (pattern.test(source)) return source.replace(pattern, value);
-  if (fallback) return source.replace(fallback, `${fallback}${value}`);
+  if (fallback) return source.replace(fallback, `${value}${fallback}`);
   return `${source}${value}`;
 }
 
 function applyHeadMeta(html: string, route: string) {
+  const isEnglish = isEnglishPath(route);
   const meta = getSeoMeta(route);
   const canonicalUrl = buildCanonicalUrl(meta.canonicalPath);
   const image = toAbsoluteUrl(meta.image);
@@ -42,29 +62,40 @@ function applyHeadMeta(html: string, route: string) {
     : image.toLowerCase().endsWith(".webp")
       ? "image/webp"
       : "image/jpeg";
-  const imageAlt = `${meta.title} | ${SITE_NAME}`;
+  const safeTitleText = escapeHtmlText(meta.title);
+  const safeTitleAttr = escapeHtmlAttr(meta.title);
+  const safeDescAttr = escapeHtmlAttr(meta.description);
+  const rawImageAlt = meta.title.includes(SITE_NAME) ? meta.title : `${meta.title} | ${SITE_NAME}`;
+  const safeImageAlt = escapeHtmlAttr(rawImageAlt);
   const pageSchemas = buildPageSchemas(meta, canonicalUrl, image);
-  const schemas = [...getGlobalSchemas(), ...pageSchemas];
+  const schemas = [...getGlobalSchemas(isEnglish), ...pageSchemas];
   const jsonLd = `<script type="application/ld+json">${JSON.stringify(schemas)}</script>`;
 
   let output = html;
-  output = replaceOrInsert(output, /<title>[\s\S]*?<\/title>/i, `<title>${meta.title}</title>`);
+  output = output.replace(/<html\s+lang="[^"]*"/i, `<html lang="${isEnglish ? "en" : "sr"}"`);
+  if (isEnglish) {
+    output = output.replace(
+      /<noscript>[\s\S]*?<\/noscript>/i,
+      `<noscript><div style="padding:16px;font-family:Arial,sans-serif;color:#0e1035;background:#f5f7fa"><strong>Eko Elektrofrigo</strong> provides <strong>industrial refrigeration</strong>, engineering, installation, and maintenance of cooling systems.</div></noscript>`,
+    );
+  }
+  output = replaceOrInsert(output, /<title>[\s\S]*?<\/title>/i, `<title>${safeTitleText}</title>`);
   output = replaceOrInsert(
     output,
     /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i,
-    `<meta name="description" content="${meta.description}">`,
+    `<meta name="description" content="${safeDescAttr}">`,
     "</head>",
   );
   output = replaceOrInsert(
     output,
     /<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i,
-    `<meta property="og:title" content="${meta.title}">`,
+    `<meta property="og:title" content="${safeTitleAttr}">`,
     "</head>",
   );
   output = replaceOrInsert(
     output,
     /<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/i,
-    `<meta property="og:description" content="${meta.description}">`,
+    `<meta property="og:description" content="${safeDescAttr}">`,
     "</head>",
   );
   output = replaceOrInsert(
@@ -88,7 +119,13 @@ function applyHeadMeta(html: string, route: string) {
   output = replaceOrInsert(
     output,
     /<meta\s+property="og:locale"\s+content="[^"]*"\s*\/?>/i,
-    `<meta property="og:locale" content="sr_RS">`,
+    `<meta property="og:locale" content="${isEnglish ? "en_US" : "sr_RS"}">`,
+    "</head>",
+  );
+  output = replaceOrInsert(
+    output,
+    /<meta\s+property="og:locale:alternate"\s+content="[^"]*"\s*\/?>/i,
+    `<meta property="og:locale:alternate" content="${isEnglish ? "sr_RS" : "en_US"}">`,
     "</head>",
   );
   output = replaceOrInsert(
@@ -124,7 +161,7 @@ function applyHeadMeta(html: string, route: string) {
   output = replaceOrInsert(
     output,
     /<meta\s+property="og:image:alt"\s+content="[^"]*"\s*\/?>/i,
-    `<meta property="og:image:alt" content="${imageAlt}">`,
+    `<meta property="og:image:alt" content="${safeImageAlt}">`,
     "</head>",
   );
   output = replaceOrInsert(
@@ -136,13 +173,13 @@ function applyHeadMeta(html: string, route: string) {
   output = replaceOrInsert(
     output,
     /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/i,
-    `<meta name="twitter:title" content="${meta.title}">`,
+    `<meta name="twitter:title" content="${safeTitleAttr}">`,
     "</head>",
   );
   output = replaceOrInsert(
     output,
     /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i,
-    `<meta name="twitter:description" content="${meta.description}">`,
+    `<meta name="twitter:description" content="${safeDescAttr}">`,
     "</head>",
   );
   output = replaceOrInsert(
@@ -154,7 +191,7 @@ function applyHeadMeta(html: string, route: string) {
   output = replaceOrInsert(
     output,
     /<meta\s+name="twitter:image:alt"\s+content="[^"]*"\s*\/?>/i,
-    `<meta name="twitter:image:alt" content="${imageAlt}">`,
+    `<meta name="twitter:image:alt" content="${safeImageAlt}">`,
     "</head>",
   );
   if (meta.kind === "article") {

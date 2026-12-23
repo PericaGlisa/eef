@@ -1,6 +1,8 @@
 import { readdir, readFile } from "fs/promises";
 import path from "path";
 
+const SITE_URL = "https://eef.rs";
+
 type HtmlPage = {
   route: string;
   filePath: string;
@@ -53,6 +55,17 @@ function collectInternalLinks(html: string) {
   return links;
 }
 
+function collectHreflangLinks(html: string): Map<string, string> {
+  const map = new Map<string, string>();
+  const regex = /<link\s+rel="alternate"\s+hreflang="([^"]+)"\s+href="([^"]+)"[^>]*>/gi;
+  let match = regex.exec(html);
+  while (match) {
+    map.set(match[1], match[2]);
+    match = regex.exec(html);
+  }
+  return map;
+}
+
 async function run() {
   const publicDir = path.resolve(process.cwd(), "dist/public");
   const htmlFilePaths = await collectHtmlFiles(publicDir);
@@ -87,25 +100,66 @@ async function run() {
   if (!sitemapContent.includes("<urlset")) {
     issues.push("sitemap.xml is not a valid urlset");
   }
-  if (!imageSitemapContent.includes("xmlns:image=\"http://www.google.com/schemas/sitemap-image/1.1\"")) {
+  if (!sitemapContent.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"')) {
+    issues.push("sitemap.xml missing xhtml namespace for hreflang alternates");
+  }
+  if (!imageSitemapContent.includes('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"')) {
     issues.push("image-sitemap.xml missing image namespace");
   }
 
-  for (const page of pages) {
-    const title = getTagContent(page.html, /<title>([\s\S]*?)<\/title>/i);
-    const description = getTagContent(page.html, /<meta[^>]+name="description"[^>]+content="([^"]*)"/i);
-    const canonical = getTagContent(page.html, /<link[^>]+rel="canonical"[^>]+href="([^"]*)"/i);
-    const ogImage = getTagContent(page.html, /<meta[^>]+property="og:image"[^>]+content="([^"]*)"/i);
-    const ogImageSecure = getTagContent(page.html, /<meta[^>]+property="og:image:secure_url"[^>]+content="([^"]*)"/i);
-    const ogImageType = getTagContent(page.html, /<meta[^>]+property="og:image:type"[^>]+content="([^"]*)"/i);
-    const ogImageWidth = getTagContent(page.html, /<meta[^>]+property="og:image:width"[^>]+content="([^"]*)"/i);
-    const ogImageHeight = getTagContent(page.html, /<meta[^>]+property="og:image:height"[^>]+content="([^"]*)"/i);
-    const ogImageAlt = getTagContent(page.html, /<meta[^>]+property="og:image:alt"[^>]+content="([^"]*)"/i);
-    const twitterImageAlt = getTagContent(page.html, /<meta[^>]+name="twitter:image:alt"[^>]+content="([^"]*)"/i);
+  const srCount = pages.filter((p) => !(p.route === "/en" || p.route.startsWith("/en/"))).length;
+  const enCount = pages.filter((p) => p.route === "/en" || p.route.startsWith("/en/")).length;
+  if (enCount === 0) {
+    issues.push("No English (/en*) prerendered HTML files found");
+  }
+  if (srCount !== enCount) {
+    issues.push(`SR/EN prerender parity mismatch: ${srCount} SR vs ${enCount} EN pages`);
+  }
 
+  for (const page of pages) {
+    const isEnglish = page.route === "/en" || page.route.startsWith("/en/");
+    const expectedLang = isEnglish ? "en" : "sr";
+    const expectedLocale = isEnglish ? "en_US" : "sr_RS";
+    const expectedAltLocale = isEnglish ? "sr_RS" : "en_US";
+    const expectedCanonical = `${SITE_URL}${page.route === "/" ? "" : page.route}`;
+
+    const headMatch = page.html.match(/<head>([\s\S]*?)<\/head>/i);
+    const headHtml = headMatch?.[1] ?? "";
+    if (!headHtml) {
+      issues.push(`Missing <head> section on: ${page.route}`);
+    }
+
+    const htmlLang = getTagContent(page.html, /<html\s+lang="([^"]+)"/i);
+    const title = getTagContent(headHtml, /<title>([\s\S]*?)<\/title>/i);
+    const description = getTagContent(headHtml, /<meta[^>]+name="description"[^>]+content="([^"]*)"/i);
+    const canonical = getTagContent(headHtml, /<link[^>]+rel="canonical"[^>]+href="([^"]*)"/i);
+    const ogLocale = getTagContent(headHtml, /<meta[^>]+property="og:locale"[^>]+content="([^"]*)"/i);
+    const ogLocaleAlt = getTagContent(headHtml, /<meta[^>]+property="og:locale:alternate"[^>]+content="([^"]*)"/i);
+    const ogImage = getTagContent(headHtml, /<meta[^>]+property="og:image"[^>]+content="([^"]*)"/i);
+    const ogImageSecure = getTagContent(headHtml, /<meta[^>]+property="og:image:secure_url"[^>]+content="([^"]*)"/i);
+    const ogImageType = getTagContent(headHtml, /<meta[^>]+property="og:image:type"[^>]+content="([^"]*)"/i);
+    const ogImageWidth = getTagContent(headHtml, /<meta[^>]+property="og:image:width"[^>]+content="([^"]*)"/i);
+    const ogImageHeight = getTagContent(headHtml, /<meta[^>]+property="og:image:height"[^>]+content="([^"]*)"/i);
+    const ogImageAlt = getTagContent(headHtml, /<meta[^>]+property="og:image:alt"[^>]+content="([^"]*)"/i);
+    const twitterImageAlt = getTagContent(headHtml, /<meta[^>]+name="twitter:image:alt"[^>]+content="([^"]*)"/i);
+
+    if (htmlLang !== expectedLang) {
+      issues.push(`Wrong <html lang> on ${page.route}: got "${htmlLang}", expected "${expectedLang}"`);
+    }
+    if (ogLocale !== expectedLocale) {
+      issues.push(`Wrong og:locale on ${page.route}: got "${ogLocale}", expected "${expectedLocale}"`);
+    }
+    if (ogLocaleAlt !== expectedAltLocale) {
+      issues.push(`Wrong og:locale:alternate on ${page.route}: got "${ogLocaleAlt}", expected "${expectedAltLocale}"`);
+    }
     if (!title) issues.push(`Missing <title>: ${page.route}`);
+    if (title.includes("Stranica nije pronađena") || title.includes("Page Not Found")) {
+      issues.push(`Rendered 404 title on canonical route: ${page.route}`);
+    }
     if (!description) issues.push(`Missing meta description: ${page.route}`);
-    if (!canonical) issues.push(`Missing canonical: ${page.route}`);
+    if (canonical !== expectedCanonical) {
+      issues.push(`Canonical mismatch on ${page.route}: got "${canonical}", expected "${expectedCanonical}"`);
+    }
     if (!ogImage) issues.push(`Missing og:image: ${page.route}`);
     if (!ogImageSecure) issues.push(`Missing og:image:secure_url: ${page.route}`);
     if (!ogImageType) issues.push(`Missing og:image:type: ${page.route}`);
@@ -113,6 +167,33 @@ async function run() {
     if (!ogImageHeight) issues.push(`Missing og:image:height: ${page.route}`);
     if (!ogImageAlt) issues.push(`Missing og:image:alt: ${page.route}`);
     if (!twitterImageAlt) issues.push(`Missing twitter:image:alt: ${page.route}`);
+
+    if (page.html.includes('<div id="root"></div>')) {
+      issues.push(`Empty prerendered root on: ${page.route}`);
+    }
+
+    // Verify reciprocal hreflang tags inside <head>
+    const hreflangs = collectHreflangLinks(headHtml);
+    for (const code of ["sr-Latn-RS", "en", "x-default"]) {
+      const targetUrl = hreflangs.get(code);
+      if (!targetUrl) {
+        issues.push(`Missing hreflang="${code}" on: ${page.route}`);
+        continue;
+      }
+      if (!targetUrl.startsWith(SITE_URL)) {
+        issues.push(`Invalid hreflang="${code}" URL on ${page.route}: ${targetUrl}`);
+        continue;
+      }
+      const targetRoute = normalizeRoute(targetUrl.slice(SITE_URL.length) || "/");
+      if (!routeSet.has(targetRoute)) {
+        issues.push(`Broken hreflang="${code}" target on ${page.route} -> ${targetUrl}`);
+      }
+    }
+
+    // Verify sitemap includes this page
+    if (!sitemapContent.includes(`<loc>${expectedCanonical}</loc>`)) {
+      issues.push(`Route missing from sitemap.xml: ${expectedCanonical}`);
+    }
 
     if (title) {
       const list = titleIndex.get(title) ?? [];
@@ -152,7 +233,7 @@ async function run() {
     process.exit(1);
   }
 
-  console.log(`SEO audit passed for ${pages.length} prerendered HTML files.`);
+  console.log(`SEO audit passed for ${pages.length} prerendered HTML files (${srCount} SR + ${enCount} EN).`);
 }
 
 run().catch((error) => {
