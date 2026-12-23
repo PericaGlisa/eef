@@ -27,10 +27,18 @@ http://eef-new.netlify.app/*   https://eef.rs/:splat  301!
 /services/consulting  /usluge/konsalting  301
 /services/safety  /usluge/sigurnost  301
 /eco-cooling  /eko-rashlada  301
-/eco-cooling/*  /eko-rashlada/:splat  301
+# Podstranice eko-rashlade imaju prevedene slugove, pa opšti :splat vodi na
+# nepostojeće adrese (/eco-cooling/chillers -> /eko-rashlada/chillers).
+# Zato izričito, a sve ostalo na samu sekciju.
+/eco-cooling/chillers  /eko-rashlada/cileri  301
+/eco-cooling/cooling-units  /eko-rashlada/rashladni-agregati  301
+/eco-cooling/electrical-cabinets  /eko-rashlada/elektro-ormani  301
+/eco-cooling/thermal-insulation  /eko-rashlada/termoizolacija  301
+/eco-cooling/*  /eko-rashlada  301
 /partners  /partneri  301
 /references  /reference  301
-/references/*  /reference/:splat  301
+# Reference nemaju podstranice sa istim slugovima — sve na spisak.
+/references/*  /reference  301
 /documentation  /dokumentacija  301
 /documentation/certificates  /dokumentacija/sertifikati  301
 /documentation/diplomas  /dokumentacija/diplome  301
