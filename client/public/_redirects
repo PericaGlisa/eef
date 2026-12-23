@@ -1,3 +1,8 @@
+# Sajt se servira i na Netlify poddomenu — prinudno 301 na pravi domen.
+# Mora na vrhu: hvatač /* na dnu inače pojede sve pre njega.
+https://eef-new.netlify.app/*  https://eef.rs/:splat  301!
+http://eef-new.netlify.app/*   https://eef.rs/:splat  301!
+
 /reference-beograd /reference 301
 /reference-novi-sad /reference 301
 /partneri/bitzer /partneri 301
@@ -10,4 +15,28 @@
 /en/ekorashlada/refrigeration-units /en/eco-cooling/cooling-units 301
 /en/ekorashlada/electrical-cabinets-and-scada /en/eco-cooling/electrical-cabinets 301
 /en/ekorashlada/cooling-systems-for-indirect-cooling-chillers /en/eco-cooling/chillers 301
+
+# Preseljeno iz netlify.toml: tamo nisu radila, jer se _redirects čita prvi.
+/about  /o-nama  301
+/contact  /kontakt  301
+/services  /usluge  301
+/services/engineering  /usluge/inzenjering  301
+/services/execution  /usluge/izvodjenje  301
+/services/maintenance  /usluge/servis  301
+/services/energy-audit  /usluge/energetska-revizija  301
+/services/consulting  /usluge/konsalting  301
+/services/safety  /usluge/sigurnost  301
+/eco-cooling  /eko-rashlada  301
+/eco-cooling/*  /eko-rashlada/:splat  301
+/partners  /partneri  301
+/references  /reference  301
+/references/*  /reference/:splat  301
+/documentation  /dokumentacija  301
+/documentation/certificates  /dokumentacija/sertifikati  301
+/documentation/diplomas  /dokumentacija/diplome  301
+/blog  /vesti  301
+/news/*  /vesti/:splat  301
+/privacy  /politika-privatnosti  301
+/terms  /uslovi-koriscenja  301
+
 /* /index.html 200
