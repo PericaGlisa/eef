@@ -9,7 +9,7 @@ import {
 } from "@/lib/holiday-season";
 
 const STORAGE_KEY = "eef-winter-snow-enabled";
-const EXCLUDED_PATHS = ["/podrska-za-baric", "/en/support-for-baric"];
+const HOME_PATHS = ["/", "/en"];
 
 type FlakeKind = "brandWhite" | "brandIce" | "mote";
 
@@ -176,8 +176,12 @@ export function BrandSnowfall() {
   const [cardOpen, setCardOpen] = useState(false);
 
   const normalizedLoc = location.replace(/\/+$/, "").toLowerCase() || "/";
-  const isExcludedRoute = EXCLUDED_PATHS.includes(normalizedLoc);
-  const isActive = seasonActive && !isExcludedRoute;
+  const isHomeRoute = HOME_PATHS.includes(normalizedLoc);
+  const isActive = seasonActive && isHomeRoute;
+
+  useEffect(() => {
+    if (!isActive) setCardOpen(false);
+  }, [isActive]);
 
   const toggleSnow = () => {
     setSnowEnabled((prev) => {
